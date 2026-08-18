@@ -25,16 +25,16 @@ function initFeaturedWatches() {
 
     grid.innerHTML = featured.map(w => `
       <div class="watch-card">
-        <div class="watch-card-img-wrap">
+        <div class="watch-card-img-wrap" onclick="window.location.href='product.html?id=${w.id}'" style="cursor: pointer;">
           <span class="watch-tag">${w.tag || w.brand}</span>
           <img src="${w.image}" alt="${w.name}" class="watch-card-img" />
-          <button class="btn-quick-spec" onclick="openQuickView('${w.id}')" title="Inspect Movement & Specs">
-            <i class="fas fa-eye"></i> Quick Specs
+          <button class="btn-quick-spec" onclick="event.stopPropagation(); window.location.href='product.html?id=${w.id}'" title="View Full Multi-Photo Gallery & Specs">
+            <i class="fas fa-eye"></i> View Details
           </button>
         </div>
         <div class="watch-card-body">
           <span class="watch-brand">${w.brand}</span>
-          <h3 class="watch-name">${w.name}</h3>
+          <h3 class="watch-name" onclick="window.location.href='product.html?id=${w.id}'" style="cursor: pointer;">${w.name}</h3>
           <p class="watch-movement"><i class="fas fa-cog text-gold"></i> ${w.movement}</p>
           <div class="watch-specs-pill">
             <span><i class="fas fa-ruler-combined"></i> ${w.dialSize}</span>

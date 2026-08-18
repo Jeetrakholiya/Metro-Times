@@ -16,6 +16,7 @@ const watchSchema = new mongoose.Schema({
   tag: { type: String, default: 'Vault Selection' },
   description: { type: String, default: '' },
   image: { type: String, required: true },
+  images: [{ type: String }],
   inStock: { type: Boolean, default: true },
   featured: { type: Boolean, default: false }
 }, { timestamps: true });

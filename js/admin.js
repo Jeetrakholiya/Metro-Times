@@ -9,6 +9,7 @@ const ADMIN_WA = "916354310153";
 const AdminApp = {
   activeTab: 'catalog',
   currentUploadedImage: null,
+  uploadedImages: [],
 
   init() {
     this.checkAuth();
@@ -103,61 +104,126 @@ const AdminApp = {
 
       dropzone.addEventListener('drop', (e) => {
         e.preventDefault();
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-          this.processImageFile(e.dataTransfer.files[0]);
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+          this.processImageFiles(Array.from(e.dataTransfer.files));
         }
       });
 
       fileInput.addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) {
-          this.processImageFile(e.target.files[0]);
+        if (e.target.files && e.target.files.length > 0) {
+          this.processImageFiles(Array.from(e.target.files));
         }
       });
     }
   },
 
-  processImageFile(file) {
-    if (!file.type.startsWith('image/')) {
-      window.showToast('Please select a valid image file (PNG/JPG/WEBP)', 'red');
+  processImageFiles(files) {
+    const imageFiles = files.filter(f => f.type.startsWith('image/'));
+    if (imageFiles.length === 0) {
+      window.showToast('Please select valid image files (PNG/JPG/WEBP)', 'red');
       return;
     }
 
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        const maxDim = 800;
-        let width = img.width;
-        let height = img.height;
+    let processedCount = 0;
+    imageFiles.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxDim = 900;
+          let width = img.width;
+          let height = img.height;
 
-        if (width > height && width > maxDim) {
-          height = Math.round((height * maxDim) / width);
-          width = maxDim;
-        } else if (height > maxDim) {
-          width = Math.round((width * maxDim) / height);
-          height = maxDim;
-        }
+          if (width > height && width > maxDim) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else if (height > maxDim) {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
 
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, width, height);
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
 
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
-        this.currentUploadedImage = dataUrl;
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          this.uploadedImages.push(dataUrl);
+          this.currentUploadedImage = this.uploadedImages[0];
 
-        const preview = document.getElementById('uploadedPhotoPreview');
-        const imgEl = document.getElementById('previewImgEl');
-        if (preview && imgEl) {
-          imgEl.src = dataUrl;
-          preview.style.display = 'block';
-        }
-        window.showToast('Photo uploaded & compressed successfully!', 'green');
+          processedCount++;
+          if (processedCount === imageFiles.length) {
+            this.renderAdminPhotoThumbnails();
+            window.showToast(`${imageFiles.length} photo(s) uploaded & compressed!`, 'green');
+          }
+        };
+        img.src = event.target.result;
       };
-      img.src = event.target.result;
-    };
-    reader.readAsDataURL(file);
+      reader.readAsDataURL(file);
+    });
+  },
+
+  addUrlPhoto() {
+    const urlInput = document.getElementById('watchImageUrlInput');
+    const url = urlInput?.value.trim();
+    if (!url) {
+      window.showToast('Please enter a valid image URL', 'gold');
+      return;
+    }
+    this.uploadedImages.push(url);
+    if (!this.currentUploadedImage) this.currentUploadedImage = url;
+    urlInput.value = '';
+    this.renderAdminPhotoThumbnails();
+    window.showToast('Photo URL added to gallery', 'green');
+  },
+
+  removeAdminPhoto(index) {
+    this.uploadedImages.splice(index, 1);
+    if (this.uploadedImages.length > 0) {
+      this.currentUploadedImage = this.uploadedImages[0];
+    } else {
+      this.currentUploadedImage = null;
+    }
+    this.renderAdminPhotoThumbnails();
+  },
+
+  setCoverPhoto(index) {
+    if (index > 0 && index < this.uploadedImages.length) {
+      const selected = this.uploadedImages.splice(index, 1)[0];
+      this.uploadedImages.unshift(selected);
+      this.currentUploadedImage = selected;
+      this.renderAdminPhotoThumbnails();
+      window.showToast('Cover photo updated', 'green');
+    }
+  },
+
+  renderAdminPhotoThumbnails() {
+    const preview = document.getElementById('uploadedPhotoPreview');
+    const grid = document.getElementById('adminPhotoThumbnailsGrid');
+    const countEl = document.getElementById('photoCountText');
+
+    if (!preview || !grid) return;
+
+    if (this.uploadedImages.length === 0) {
+      preview.style.display = 'none';
+      return;
+    }
+
+    preview.style.display = 'block';
+    if (countEl) countEl.textContent = this.uploadedImages.length;
+
+    grid.innerHTML = this.uploadedImages.map((imgUrl, idx) => `
+      <div style="position: relative; width: 90px; height: 90px; border-radius: var(--radius-sm); border: 2px solid ${idx === 0 ? 'var(--gold-primary)' : 'var(--border-platinum)'}; overflow: hidden; background: #000;">
+        <img src="${imgUrl}" alt="Photo ${idx + 1}" style="width: 100%; height: 100%; object-fit: cover;" />
+        ${idx === 0 ? `
+          <span style="position: absolute; bottom: 0; left: 0; right: 0; background: var(--gold-primary); color: #000; font-size: 0.62rem; font-weight: 800; text-align: center; padding: 2px 0;">COVER</span>
+        ` : `
+          <button type="button" onclick="AdminApp.setCoverPhoto(${idx})" title="Set as Cover Photo" style="position: absolute; bottom: 2px; left: 2px; background: rgba(7,19,18,0.85); color: #fff; border: 1px solid var(--border-platinum); font-size: 0.6rem; padding: 2px 4px; border-radius: 4px; cursor: pointer;">Set Cover</button>
+        `}
+        <button type="button" onclick="AdminApp.removeAdminPhoto(${idx})" title="Remove photo" style="position: absolute; top: 2px; right: 2px; background: rgba(239,68,68,0.9); color: #fff; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 0.7rem; cursor: pointer; display: flex; align-items: center; justify-content: center;">&times;</button>
+      </div>
+    `).join('');
   },
 
   async saveWatchFromForm() {
@@ -171,10 +237,10 @@ const AdminApp = {
     const description = document.getElementById('watchDescInput')?.value.trim();
     const editId = document.getElementById('watchEditId')?.value;
 
-    let imageUrl = this.currentUploadedImage;
+    let imagesList = [...this.uploadedImages];
     const directUrl = document.getElementById('watchImageUrlInput')?.value.trim();
-    if (directUrl && !imageUrl) {
-      imageUrl = directUrl;
+    if (directUrl && !imagesList.includes(directUrl)) {
+      imagesList.push(directUrl);
     }
 
     if (!name || !price || !dialSize) {
@@ -182,8 +248,8 @@ const AdminApp = {
       return;
     }
 
-    if (!imageUrl && !editId) {
-      imageUrl = 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80';
+    if (imagesList.length === 0 && !editId) {
+      imagesList = ['https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80'];
     }
 
     const rawPrice = parseInt(price.replace(/[^0-9]/g, '')) || 9999;
@@ -201,7 +267,8 @@ const AdminApp = {
       waterResistance: '50M (5 ATM)',
       tag: 'New Collection',
       description: description || 'High-precision craftsmanship designed for timeless elegance.',
-      image: imageUrl,
+      image: imagesList[0],
+      images: imagesList,
       inStock: true,
       featured: true
     };
@@ -220,24 +287,31 @@ const AdminApp = {
     if (editId) {
       const idx = watches.findIndex(w => w.id === editId);
       if (idx !== -1) {
-        watches[idx] = { ...watches[idx], ...watchPayload, image: imageUrl || watches[idx].image };
+        watches[idx] = {
+          ...watches[idx],
+          ...watchPayload,
+          image: imagesList[0] || watches[idx].image,
+          images: imagesList.length > 0 ? imagesList : (watches[idx].images || [watches[idx].image])
+        };
       }
-      window.showToast('Timepiece details updated in MongoDB!', 'green');
+      window.showToast('Timepiece details & photos updated in MongoDB!', 'green');
     } else {
       const newId = 'MT-' + Math.floor(100 + Math.random() * 900);
       watches.unshift({ id: newId, ...watchPayload });
-      window.showToast(`Timepiece "${name}" published to MongoDB Showcase!`, 'green');
+      window.showToast(`Timepiece "${name}" published with ${imagesList.length} photo(s)!`, 'green');
     }
 
     window.MetroStorage.saveWatches(watches);
     this.resetWatchForm();
     this.renderCatalogTable();
+    this.switchTab('catalog');
   },
 
   resetWatchForm() {
     document.getElementById('watchForm')?.reset();
     document.getElementById('watchEditId').value = '';
     this.currentUploadedImage = null;
+    this.uploadedImages = [];
     const preview = document.getElementById('uploadedPhotoPreview');
     if (preview) preview.style.display = 'none';
     const submitBtn = document.getElementById('btnSaveWatch');
@@ -254,23 +328,29 @@ const AdminApp = {
     document.getElementById('watchBrandSelect').value = w.brand;
     document.getElementById('watchCategorySelect').value = w.category;
     document.getElementById('watchPriceInput').value = w.price;
-    document.getElementById('watchMovementInput').value = w.movement;
-    document.getElementById('watchSizeInput').value = w.dialSize;
-    document.getElementById('watchStrapInput').value = w.strap;
-    document.getElementById('watchDescInput').value = w.description;
+    document.getElementById('watchMovementInput').value = w.movement || '';
+    document.getElementById('watchSizeInput').value = w.dialSize || '';
+    document.getElementById('watchStrapInput').value = w.strap || '';
+    document.getElementById('watchDescInput').value = w.description || '';
 
-    const preview = document.getElementById('uploadedPhotoPreview');
-    const imgEl = document.getElementById('previewImgEl');
-    if (preview && imgEl) {
-      imgEl.src = w.image;
-      preview.style.display = 'block';
+    // Populate multiple images
+    if (w.images && Array.isArray(w.images) && w.images.length > 0) {
+      this.uploadedImages = [...w.images];
+    } else if (w.image) {
+      this.uploadedImages = [w.image];
+    } else {
+      this.uploadedImages = [];
     }
 
+    this.currentUploadedImage = this.uploadedImages[0] || null;
+    this.renderAdminPhotoThumbnails();
+
     const submitBtn = document.getElementById('btnSaveWatch');
-    if (submitBtn) submitBtn.innerHTML = '<i class="fas fa-save"></i> Update Timepiece Details';
+    if (submitBtn) submitBtn.innerHTML = '<i class="fas fa-save"></i> Save Changes to Timepiece';
 
     this.switchTab('add-watch');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.showToast(`Editing "${w.name}"`, 'gold');
   },
 
   async deleteWatch(id) {
@@ -312,35 +392,45 @@ const AdminApp = {
     if (watches.length === 0) {
       watches = window.MetroStorage.getWatches();
     }
-
-    tbody.innerHTML = watches.map(w => `
-      <tr>
-        <td>
-          <img src="${w.image}" alt="${w.name}" style="width: 50px; height: 50px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-platinum);" />
-        </td>
-        <td>
-          <strong>${w.name}</strong>
-          <div style="font-size: 0.75rem; color: var(--text-muted);">Ref: ${w.id} | ${w.dialSize}</div>
-        </td>
-        <td><span class="spec-badge">${w.brand}</span></td>
-        <td><strong class="text-gold">${w.price}</strong></td>
-        <td>
-          <button class="filter-chip ${w.inStock ? 'active' : ''}" style="padding: 4px 10px; font-size: 0.75rem;" onclick="AdminApp.toggleStock('${w.id}')">
-            ${w.inStock ? '🟢 In Stock' : '🔴 Reserved'}
-          </button>
-        </td>
-        <td>
-          <div style="display: flex; gap: 8px;">
-            <button class="btn-quick-spec" title="Edit" onclick="AdminApp.editWatch('${w.id}')">
-              <i class="fas fa-edit"></i>
+    tbody.innerHTML = watches.map(w => {
+      const photoCount = (w.images && Array.isArray(w.images)) ? w.images.length : 1;
+      return `
+        <tr>
+          <td>
+            <div style="position: relative; width: 50px; height: 50px;">
+              <img src="${w.image}" alt="${w.name}" style="width: 50px; height: 50px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-platinum);" />
+              ${photoCount > 1 ? `<span style="position: absolute; bottom: -2px; right: -2px; background: #0066f5; color: #fff; font-size: 0.58rem; font-weight: 800; padding: 1px 4px; border-radius: 999px;">${photoCount}</span>` : ''}
+            </div>
+          </td>
+          <td>
+            <a href="product.html?id=${w.id}" target="_blank" style="color: #fff; text-decoration: none; font-weight: 700;">${w.name}</a>
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">
+              Ref: ${w.id} | ${w.dialSize} &bull; <span style="color: #38bdf8;"><i class="fas fa-images"></i> ${photoCount} angle(s)</span>
+            </div>
+          </td>
+          <td><span class="spec-badge">${w.brand}</span></td>
+          <td><strong class="text-gold">${w.price}</strong></td>
+          <td>
+            <button class="filter-chip ${w.inStock ? 'active' : ''}" style="padding: 4px 10px; font-size: 0.75rem;" onclick="AdminApp.toggleStock('${w.id}')">
+              ${w.inStock ? '🟢 In Stock' : '🔴 Reserved'}
             </button>
-            <button class="btn-quick-spec" style="color: var(--accent-red);" title="Delete" onclick="AdminApp.deleteWatch('${w.id}')">
-              <i class="fas fa-trash"></i>
-            </button>
-          </div>
-        </td>
-      </tr>
-    `).join('');
+          </td>
+          <td>
+            <div style="display: flex; gap: 8px;">
+              <a href="product.html?id=${w.id}" target="_blank" class="btn-quick-spec" title="View Customer Product Page">
+                <i class="fas fa-external-link-alt"></i>
+              </a>
+              <button class="btn-quick-spec" title="Edit Timepiece & Gallery" onclick="AdminApp.editWatch('${w.id}')">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="btn-quick-spec" style="color: var(--accent-red);" title="Delete" onclick="AdminApp.deleteWatch('${w.id}')">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
   },
 
   // Service Job Cards CRUD

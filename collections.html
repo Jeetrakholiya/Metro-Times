@@ -321,13 +321,13 @@
 
       grid.innerHTML = filtered.map(w => `
         <div class="watch-card">
-          <div class="watch-card-media">
+          <div class="watch-card-media" onclick="window.location.href='product.html?id=${w.id}'" style="cursor: pointer;">
             <img src="${w.image}" alt="${w.name}" class="watch-card-img" />
             <span class="watch-tag">${w.tag}</span>
             <span class="watch-brand-tag">${w.brand}</span>
           </div>
           <div class="watch-card-body">
-            <h3 class="watch-name">${w.name}</h3>
+            <h3 class="watch-name" onclick="window.location.href='product.html?id=${w.id}'" style="cursor: pointer;">${w.name}</h3>
             <div class="watch-specs-row">
               <span class="spec-badge"><i class="fas fa-ruler-combined"></i> ${w.dialSize}</span>
               <span class="spec-badge"><i class="fas fa-cog"></i> ${w.category}</span>
@@ -346,8 +346,8 @@
               <button class="btn-add-tray" onclick="TrayEngine.addItem('${w.id}', 1, 'tryon')">
                 <i class="fas fa-gem"></i> In-Store
               </button>
-              <button class="btn-quick-spec" title="Full Horology Specs" onclick="openQuickView('${w.id}')">
-                <i class="fas fa-info"></i>
+              <button class="btn-quick-spec" title="View Full Specs & Multi-Photos" onclick="window.location.href='product.html?id=${w.id}'">
+                <i class="fas fa-eye"></i>
               </button>
             </div>
           </div>

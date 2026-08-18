@@ -52,6 +52,9 @@ router.post('/', verifyToken, requireAdmin, async (req, res) => {
 
     const rawPrice = parseInt(String(data.price).replace(/[^0-9]/g, '')) || 9999;
     const newId = data.id || ('MT-' + Math.floor(100 + Math.random() * 900));
+    const imagesList = Array.isArray(data.images) && data.images.length > 0
+      ? data.images
+      : [data.image || 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80'];
 
     const watch = new Watch({
       id: newId,
@@ -68,7 +71,8 @@ router.post('/', verifyToken, requireAdmin, async (req, res) => {
       waterResistance: data.waterResistance || '50M (5 ATM)',
       tag: data.tag || 'New Collection',
       description: data.description || '',
-      image: data.image || 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80',
+      image: imagesList[0],
+      images: imagesList,
       inStock: data.inStock !== false,
       featured: data.featured === true
     });
@@ -90,6 +94,10 @@ router.put('/:id', verifyToken, requireAdmin, async (req, res) => {
     Object.assign(watch, req.body);
     if (req.body.price) {
       watch.rawPrice = parseInt(String(req.body.price).replace(/[^0-9]/g, '')) || watch.rawPrice;
+    }
+    if (Array.isArray(req.body.images) && req.body.images.length > 0) {
+      watch.images = req.body.images;
+      watch.image = req.body.images[0];
     }
     await watch.save();
     return res.json({ success: true, message: 'Watch updated.', watch });

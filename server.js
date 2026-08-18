@@ -59,6 +59,11 @@ const SEED_WATCHES = [
     tag: "Flagship Signature",
     description: "Deep emerald sunburst guilloché dial with exhibition caseback and triple-row solid gold jubilee bracelet.",
     image: "images/crony_hero.webp",
+    images: [
+      "images/crony_hero.webp",
+      "images/crony_gold_skeleton.jpg",
+      "images/crony_black_openheart.jpg"
+    ],
     inStock: true,
     featured: true
   },
@@ -78,6 +83,11 @@ const SEED_WATCHES = [
     tag: "Masterpiece Skeleton",
     description: "Fully openworked architectural dial displaying the beating balance wheel and mainspring barrel in 18K gold casing.",
     image: "images/crony_gold_skeleton.jpg",
+    images: [
+      "images/crony_gold_skeleton.jpg",
+      "images/crony_black_openheart.jpg",
+      "images/crony_hero.webp"
+    ],
     inStock: true,
     featured: true
   },
@@ -97,6 +107,11 @@ const SEED_WATCHES = [
     tag: "Open-Heart Edition",
     description: "Carbon-textured dial featuring visible front balance wheel window, gold indices, and blackout PVD casing.",
     image: "images/crony_black_openheart.jpg",
+    images: [
+      "images/crony_black_openheart.jpg",
+      "images/crony_gold_skeleton.jpg",
+      "images/crony_hero.webp"
+    ],
     inStock: true,
     featured: true
   },
@@ -116,6 +131,10 @@ const SEED_WATCHES = [
     tag: "Bestseller Chrono",
     description: "Vintage racing chronograph with 1/5th second sweep chronograph hand and tachymeter bezel scale.",
     image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80"
+    ],
     inStock: true,
     featured: true
   },
@@ -135,6 +154,10 @@ const SEED_WATCHES = [
     tag: "Explorer Series",
     description: "Bi-directional 24-hour ceramic bezel with independent red GMT second timezone arrow hand.",
     image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=80"
+    ],
     inStock: true,
     featured: true
   },
@@ -151,9 +174,12 @@ const SEED_WATCHES = [
     glass: "Sapphire Crystal",
     strap: "Jewelry Clasp Rose Gold & Silver Two-Tone",
     waterResistance: "30M (3 ATM)",
-    tag: "Women\'s Luxury",
+    tag: "Women's Luxury",
     description: "Natural mother-of-pearl dial adorned with 12 brilliant-cut zirconia hour indices and flute bezel.",
     image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80"
+    ],
     inStock: true,
     featured: false
   },
@@ -173,6 +199,9 @@ const SEED_WATCHES = [
     tag: "Pilot Classic",
     description: "Ultra-high legibility type-B pilot dial with SuperLumiNova photoluminescent hour markers.",
     image: "https://images.unsplash.com/photo-1533139502658-0198f920d8e8?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1533139502658-0198f920d8e8?auto=format&fit=crop&w=800&q=80"
+    ],
     inStock: true,
     featured: false
   }

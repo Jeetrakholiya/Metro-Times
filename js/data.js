@@ -34,6 +34,11 @@ const INITIAL_WATCHES = [
     tag: "Flagship Signature",
     description: "Deep emerald sunburst guilloché dial with exhibition caseback and triple-row solid gold jubilee bracelet.",
     image: "images/crony_hero.webp",
+    images: [
+      "images/crony_hero.webp",
+      "images/crony_gold_skeleton.jpg",
+      "images/crony_black_openheart.jpg"
+    ],
     inStock: true,
     featured: true
   },
@@ -53,6 +58,11 @@ const INITIAL_WATCHES = [
     tag: "Masterpiece Skeleton",
     description: "Fully openworked architectural dial displaying the beating balance wheel and mainspring barrel in 18K gold casing.",
     image: "images/crony_gold_skeleton.jpg",
+    images: [
+      "images/crony_gold_skeleton.jpg",
+      "images/crony_black_openheart.jpg",
+      "images/crony_hero.webp"
+    ],
     inStock: true,
     featured: true
   },
@@ -72,6 +82,11 @@ const INITIAL_WATCHES = [
     tag: "Open-Heart Edition",
     description: "Carbon-textured dial featuring visible front balance wheel window, gold indices, and blackout PVD casing.",
     image: "images/crony_black_openheart.jpg",
+    images: [
+      "images/crony_black_openheart.jpg",
+      "images/crony_gold_skeleton.jpg",
+      "images/crony_hero.webp"
+    ],
     inStock: true,
     featured: true
   },
@@ -91,6 +106,10 @@ const INITIAL_WATCHES = [
     tag: "Bestseller Chrono",
     description: "Vintage racing chronograph with 1/5th second sweep chronograph hand and tachymeter bezel scale.",
     image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80"
+    ],
     inStock: true,
     featured: true
   },
@@ -110,6 +129,10 @@ const INITIAL_WATCHES = [
     tag: "Explorer Series",
     description: "Bi-directional 24-hour ceramic bezel with independent red GMT second timezone arrow hand.",
     image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=80"
+    ],
     inStock: true,
     featured: true
   },
@@ -129,6 +152,9 @@ const INITIAL_WATCHES = [
     tag: "Women's Luxury",
     description: "Natural mother-of-pearl dial adorned with 12 brilliant-cut zirconia hour indices and flute bezel.",
     image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80"
+    ],
     inStock: true,
     featured: false
   },
@@ -148,6 +174,9 @@ const INITIAL_WATCHES = [
     tag: "Pilot Classic",
     description: "Ultra-high legibility type-B pilot dial with SuperLumiNova photoluminescent hour markers.",
     image: "https://images.unsplash.com/photo-1533139502658-0198f920d8e8?auto=format&fit=crop&w=800&q=80",
+    images: [
+      "https://images.unsplash.com/photo-1533139502658-0198f920d8e8?auto=format&fit=crop&w=800&q=80"
+    ],
     inStock: true,
     featured: false
   }
@@ -300,6 +329,15 @@ const MetroStorage = {
           }
           if (w.id === 'CW-102' && (w.image.includes('unsplash') || !w.image)) {
             w.image = 'images/crony_gold_skeleton.jpg';
+            updated = true;
+          }
+          if (!w.images || !Array.isArray(w.images) || w.images.length === 0) {
+            const initialMatch = INITIAL_WATCHES.find(initW => initW.id === w.id);
+            if (initialMatch && initialMatch.images) {
+              w.images = initialMatch.images;
+            } else {
+              w.images = [w.image];
+            }
             updated = true;
           }
         });

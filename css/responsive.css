@@ -641,6 +641,47 @@
   .admin-table {
     min-width: 560px;
   }
+
+  /* Product Detail Page Mobile */
+  .product-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .product-gallery-column {
+    position: static;
+  }
+
+  .product-main-viewer-card {
+    height: 380px;
+  }
+
+  .product-title {
+    font-size: 1.75rem;
+  }
+
+  .product-price-main {
+    font-size: 1.7rem;
+  }
+
+  .product-metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .trust-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .specs-table-detail td {
+    padding: 10px 12px;
+    font-size: 0.82rem;
+  }
+
+  .specs-table-detail td:first-child {
+    width: 40%;
+  }
 }
 
 /* ==========================================================================
@@ -653,6 +694,16 @@
 
   .hero-carousel-track {
     height: 380px;
+  }
+
+  .product-main-viewer-card {
+    height: 320px;
+  }
+
+  .product-thumb-item {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
   }
 
   .hero-stats {
