@@ -357,8 +357,21 @@
       TrayEngine.updateUI();
     }
 
+    async function syncCatalog() {
+      if (window.MetroAPI) {
+        try {
+          const res = await window.MetroAPI.getWatches();
+          if (res.ok && res.data && Array.isArray(res.data.watches)) {
+            window.MetroStorage.saveWatches(res.data.watches);
+          }
+        } catch (e) {}
+      }
+      renderCatalog();
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       renderCatalog();
+      syncCatalog();
 
       document.querySelectorAll('#categoryFilterContainer .filter-chip').forEach(chip => {
         chip.addEventListener('click', () => {
@@ -379,6 +392,12 @@
 
       window.addEventListener('metro_catalog_updated', () => {
         renderCatalog();
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'metro_watches_catalog') {
+          renderCatalog();
+        }
       });
     });
   </script>

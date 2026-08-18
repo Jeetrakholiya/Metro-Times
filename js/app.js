@@ -58,7 +58,24 @@ function initFeaturedWatches() {
   }
 
   render();
+
+  async function syncBackend() {
+    if (window.MetroAPI) {
+      try {
+        const res = await window.MetroAPI.getWatches();
+        if (res.ok && res.data && Array.isArray(res.data.watches)) {
+          window.MetroStorage.saveWatches(res.data.watches);
+          render();
+        }
+      } catch (e) {}
+    }
+  }
+
+  syncBackend();
   window.addEventListener('metro_catalog_updated', render);
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'metro_watches_catalog') render();
+  });
 }
 
 // Hero Watch Carousel Controller

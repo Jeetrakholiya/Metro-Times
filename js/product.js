@@ -1,14 +1,29 @@
 /**
  * Metro Times - Dedicated Product Detail Engine
- * Manages Multi-Photo Gallery, Technical Horology Specs & Actions
+ * Manages Multi-Photo Gallery, Live Database Sync & Responsive Horology Showcase
  */
 
 const ProductPage = {
   currentWatch: null,
   activePhotoIndex: 0,
 
-  init() {
-    this.loadProduct();
+  async init() {
+    // 1. Initial immediate render from local cache
+    this.loadProductFromStorage();
+
+    // 2. Fetch fresh real-time data from MongoDB REST API
+    await this.syncFromBackend();
+
+    // 3. Listen for cross-tab or local catalog updates
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'metro_watches_catalog') {
+        this.loadProductFromStorage();
+      }
+    });
+
+    window.addEventListener('metro_catalog_updated', () => {
+      this.loadProductFromStorage();
+    });
   },
 
   getWatchIdFromUrl() {
@@ -16,22 +31,52 @@ const ProductPage = {
     return params.get('id') || 'CW-101';
   },
 
-  loadProduct() {
+  normalizeWatchImages(watch) {
+    if (!watch) return;
+    
+    // Handle stringified JSON arrays if any
+    if (typeof watch.images === 'string') {
+      try {
+        watch.images = JSON.parse(watch.images);
+      } catch(e) {
+        watch.images = [watch.images];
+      }
+    }
+
+    if (!Array.isArray(watch.images)) {
+      watch.images = watch.image ? [watch.image] : [];
+    }
+
+    // Filter out invalid/empty entries
+    watch.images = watch.images.filter(img => typeof img === 'string' && img.trim().length > 0);
+
+    // Fallback to primary image if images array is empty
+    if (watch.images.length === 0 && watch.image) {
+      watch.images = [watch.image];
+    }
+
+    // Set primary image to images[0]
+    if (watch.images.length > 0 && (!watch.image || !watch.images.includes(watch.image))) {
+      watch.image = watch.images[0];
+    }
+  },
+
+  loadProductFromStorage() {
     const watchId = this.getWatchIdFromUrl();
     const watches = window.MetroStorage.getWatches();
     let watch = watches.find(w => w.id === watchId);
 
     if (!watch) {
-      watch = watches[0] || window.INITIAL_WATCHES[0];
+      // Case-insensitive fallback check
+      watch = watches.find(w => String(w.id).toLowerCase() === String(watchId).toLowerCase()) ||
+              watches.find(w => w.name && w.name.toLowerCase().includes('imperial diamond')) ||
+              watches[0] ||
+              window.INITIAL_WATCHES[0];
     }
 
     this.currentWatch = watch;
+    this.normalizeWatchImages(this.currentWatch);
     this.activePhotoIndex = 0;
-
-    // Ensure images array is properly populated
-    if (!this.currentWatch.images || !Array.isArray(this.currentWatch.images) || this.currentWatch.images.length === 0) {
-      this.currentWatch.images = [this.currentWatch.image];
-    }
 
     this.updateBreadcrumbs();
     this.renderShowcase();
@@ -40,8 +85,36 @@ const ProductPage = {
     this.renderRelatedWatches();
   },
 
+  async syncFromBackend() {
+    const watchId = this.getWatchIdFromUrl();
+
+    if (window.MetroAPI) {
+      try {
+        // Fetch specific watch or whole catalog from MongoDB
+        const res = await window.MetroAPI.getWatches();
+        if (res.ok && res.data && Array.isArray(res.data.watches)) {
+          const backendWatches = res.data.watches;
+          window.MetroStorage.saveWatches(backendWatches);
+
+          let updatedWatch = backendWatches.find(w => w.id === watchId) ||
+                             backendWatches.find(w => String(w.id).toLowerCase() === String(watchId).toLowerCase());
+
+          if (updatedWatch) {
+            this.currentWatch = updatedWatch;
+            this.normalizeWatchImages(this.currentWatch);
+            this.renderShowcase();
+            this.renderSpecsTable();
+          }
+        }
+      } catch (err) {
+        console.warn('MongoDB API sync fallback to local storage:', err);
+      }
+    }
+  },
+
   updateBreadcrumbs() {
     const w = this.currentWatch;
+    if (!w) return;
     const brandEl = document.getElementById('breadcrumbBrand');
     const nameEl = document.getElementById('breadcrumbName');
     if (brandEl) brandEl.textContent = w.brand;
@@ -51,10 +124,12 @@ const ProductPage = {
 
   renderShowcase() {
     const container = document.getElementById('productDetailContainer');
-    if (!container) return;
+    if (!container || !this.currentWatch) return;
 
     const w = this.currentWatch;
+    this.normalizeWatchImages(w);
     const photos = w.images;
+    const activePhoto = photos[this.activePhotoIndex] || photos[0] || w.image;
 
     container.innerHTML = `
       <div class="product-detail-grid">
@@ -63,9 +138,9 @@ const ProductPage = {
         <div class="product-gallery-column">
           <div class="product-main-viewer-card">
             <span class="watch-tag" style="top: 16px; left: 16px;">${w.tag || w.brand}</span>
-            <span class="photo-counter-badge" id="photoCounterBadge">Photo 1 of ${photos.length}</span>
+            <span class="photo-counter-badge" id="photoCounterBadge">Photo ${this.activePhotoIndex + 1} of ${photos.length}</span>
             
-            <img src="${photos[0]}" alt="${w.name}" id="productMainImg" class="product-main-img" />
+            <img src="${activePhoto}" alt="${w.name}" id="productMainImg" class="product-main-img" />
             
             ${photos.length > 1 ? `
               <button class="gallery-nav-arrow gallery-nav-prev" onclick="ProductPage.prevPhoto()" title="Previous Photo">
@@ -77,11 +152,11 @@ const ProductPage = {
             ` : ''}
           </div>
 
-          <!-- Thumbnail Gallery Strip -->
+          <!-- Thumbnail Gallery Strip (Multi-angle photos) -->
           ${photos.length > 1 ? `
             <div class="product-thumb-strip">
               ${photos.map((imgUrl, idx) => `
-                <div class="product-thumb-item ${idx === 0 ? 'active' : ''}" onclick="ProductPage.setPhoto(${idx})" data-index="${idx}">
+                <div class="product-thumb-item ${idx === this.activePhotoIndex ? 'active' : ''}" onclick="ProductPage.setPhoto(${idx})" data-index="${idx}">
                   <img src="${imgUrl}" alt="${w.name} Angle ${idx + 1}" />
                 </div>
               `).join('')}
@@ -193,6 +268,7 @@ const ProductPage = {
   },
 
   setPhoto(index) {
+    if (!this.currentWatch) return;
     const photos = this.currentWatch.images;
     if (index < 0) index = photos.length - 1;
     if (index >= photos.length) index = 0;
@@ -230,7 +306,7 @@ const ProductPage = {
 
   renderSpecsTable() {
     const tableWrap = document.getElementById('productSpecsTableWrap');
-    if (!tableWrap) return;
+    if (!tableWrap || !this.currentWatch) return;
 
     const w = this.currentWatch;
 
@@ -287,6 +363,7 @@ const ProductPage = {
   },
 
   initSizerDefault() {
+    if (!this.currentWatch) return;
     const rawSize = parseInt(this.currentWatch.dialSize) || 41;
     if (window.WristSizer) {
       setTimeout(() => {
@@ -297,7 +374,7 @@ const ProductPage = {
 
   renderRelatedWatches() {
     const grid = document.getElementById('relatedWatchesGrid');
-    if (!grid) return;
+    if (!grid || !this.currentWatch) return;
 
     const watches = window.MetroStorage.getWatches();
     const related = watches.filter(item => item.id !== this.currentWatch.id).slice(0, 3);
