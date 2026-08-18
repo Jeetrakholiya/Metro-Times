@@ -1,9 +1,17 @@
-/* ==========================================================================
-   METRO TIMES WATCH BOUTIQUE - MOBILE & RESPONSIVE STYLESHEET
-   ========================================================================== */
+/**
+ * METRO TIMES - OFFICIAL RESPONSIVE & MOBILE DESIGN SYSTEM
+ * Fixes all mobile overlaps, ensures fluid layout, touch optimization & flawless responsiveness
+ */
 
-/* Tablets & Small Desktops (max-width: 1024px) */
+/* ==========================================================================
+   1. TABLETS & MEDIUM SCREENS (max-width: 1024px)
+   ========================================================================== */
 @media (max-width: 1024px) {
+  .hero {
+    padding: 40px 0 60px;
+    min-height: auto;
+  }
+
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -15,11 +23,12 @@
   }
 
   .hero-title {
-    font-size: 2.8rem;
+    font-size: 2.6rem;
   }
 
   .hero-description {
-    margin: 0 auto 30px;
+    margin: 0 auto 24px;
+    max-width: 620px;
   }
 
   .hero-cta-group {
@@ -27,62 +36,143 @@
   }
 
   .hero-stats {
-    max-width: 600px;
-    margin: 0 auto;
+    max-width: 580px;
+    margin: 24px auto 0;
   }
 
-  .hero-visual-card {
-    max-width: 540px;
+  .hero-carousel-container {
+    max-width: 520px;
     margin: 0 auto;
+    width: 100%;
   }
 
   .concept-grid {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   .contact-grid {
     grid-template-columns: 1fr;
+    gap: 30px;
   }
 
   .admin-layout {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   .footer-grid {
     grid-template-columns: 1fr 1fr;
     gap: 30px;
   }
+
+  .catalog-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
 }
 
-/* Mobile Devices & Phablets (max-width: 768px) */
+/* ==========================================================================
+   2. MOBILE DEVICES & PHABLETS (max-width: 768px)
+   ========================================================================== */
 @media (max-width: 768px) {
+  /* Prevent horizontal overflow */
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+  }
+
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Announcement Bar */
   .announcement-bar {
     flex-direction: column;
     gap: 6px;
     text-align: center;
-    font-size: 0.78rem;
+    padding: 8px 12px;
+    font-size: 0.75rem;
   }
 
+  .announcement-links {
+    gap: 12px;
+    font-size: 0.75rem;
+  }
+
+  /* Navigation Bar */
   .nav-container {
-    height: 70px;
+    height: 64px;
+  }
+
+  .brand-logo-img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-text-wrap h1 {
+    font-size: 1.15rem;
+  }
+
+  .brand-text-wrap span {
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .user-signin-btn,
+  .user-profile-btn {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+
+  .user-nav-name {
+    display: inline-block;
+    max-width: 60px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tray-button {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+
+  .tray-btn-text {
+    display: none; /* Hide text, keep icon and badge count */
+  }
+
+  .mobile-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    font-size: 1.25rem;
   }
 
   .nav-links {
     position: fixed;
-    top: 70px;
+    top: 64px;
     left: 0;
     width: 100%;
-    background: rgba(10, 11, 14, 0.98);
-    backdrop-filter: blur(20px);
+    background: rgba(7, 19, 18, 0.98);
+    backdrop-filter: blur(24px);
     flex-direction: column;
-    padding: 30px 24px;
-    gap: 20px;
-    border-bottom: 1px solid var(--border-subtle);
+    padding: 24px 20px;
+    gap: 16px;
+    border-bottom: 1px solid var(--border-platinum);
     transform: translateY(-150%);
     opacity: 0;
     visibility: hidden;
-    transition: all var(--transition-normal);
-    box-shadow: var(--shadow-lg);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
     z-index: 999;
   }
 
@@ -92,114 +182,398 @@
     visibility: visible;
   }
 
-  .mobile-toggle {
-    display: block;
+  .nav-link {
+    width: 100%;
+    padding: 10px 0;
+    font-size: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  /* Hero Section */
+  .hero {
+    padding: 24px 0 40px;
   }
 
   .hero-title {
-    font-size: 2.2rem;
+    font-size: 2.1rem;
+    line-height: 1.18;
   }
 
-  .hero-watch-img {
-    height: 280px;
+  .hero-description {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
   }
 
-  .hero-watch-overlay {
-    bottom: 20px;
-    left: 20px;
-    right: 20px;
+  .hero-cta-group {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .hero-cta-group .btn-primary,
+  .hero-cta-group .btn-porter-delivery,
+  .hero-cta-group .btn-secondary {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 18px;
+    font-size: 0.88rem;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding-top: 18px;
+    margin-top: 20px;
+  }
+
+  .stat-item h4 {
+    font-size: 1.3rem;
+  }
+
+  .stat-item p {
+    font-size: 0.72rem;
+  }
+
+  /* Watch Carousel on Mobile - Complete Fix */
+  .hero-carousel-container {
+    max-width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  }
+
+  .hero-carousel-track {
+    height: 440px;
+  }
+
+  .hero-carousel-img {
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .carousel-top-badge {
+    top: 12px;
+    right: 12px;
+    font-size: 0.7rem;
+    padding: 4px 10px;
+  }
+
+  .carousel-indicators {
+    top: 14px;
+    left: 12px;
+    gap: 6px;
+  }
+
+  .carousel-dot {
+    width: 18px;
+    height: 3px;
+  }
+
+  .carousel-dot.active {
+    width: 30px;
+  }
+
+  .carousel-nav-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.8rem;
+  }
+
+  .carousel-nav-prev {
+    left: 8px;
+  }
+
+  .carousel-nav-next {
+    right: 8px;
+  }
+
+  .hero-carousel-overlay {
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
     padding: 12px 14px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    border-radius: var(--radius-md);
   }
 
+  .carousel-overlay-info {
+    text-align: left;
+  }
+
+  .carousel-overlay-title {
+    font-size: 0.98rem;
+    white-space: normal;
+    line-height: 1.25;
+    margin-bottom: 2px;
+  }
+
+  .carousel-overlay-sub {
+    font-size: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .carousel-overlay-actions {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .carousel-btn-order,
+  .carousel-btn-tray {
+    width: 100%;
+    justify-content: center;
+    padding: 9px 10px;
+    font-size: 0.8rem;
+  }
+
+  /* Section Padding & Titles */
   .section {
-    padding: 60px 0;
+    padding: 45px 0;
   }
 
   .section-title {
-    font-size: 2rem;
+    font-size: 1.85rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.88rem;
+    margin-bottom: 30px;
+  }
+
+  /* Porter Logistics Bar */
+  .porter-banner-wrap {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .porter-banner-wrap > div:first-child {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .porter-banner-wrap .btn-porter-delivery {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Catalog Grid & Filters */
+  .catalog-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   .filter-bar {
     flex-direction: column;
     align-items: stretch;
+    gap: 12px;
   }
 
   .filter-categories {
     overflow-x: auto;
-    padding-bottom: 8px;
+    padding-bottom: 6px;
     white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
   }
 
-  .catalog-grid {
-    grid-template-columns: 1fr;
+  .filter-chip {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    flex-shrink: 0;
   }
 
+  .search-box {
+    width: 100%;
+  }
+
+  .watch-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .watch-card-actions,
+  .card-actions {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr auto;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .watch-card-actions button,
+  .card-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Wrist Sizer Box */
+  .sizer-box {
+    padding: 24px 16px;
+    border-radius: var(--radius-lg);
+  }
+
+  .sizer-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .sizer-btn {
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+
+  .sizer-comparator {
+    height: 240px;
+  }
+
+  /* Diagnostic / Service Bench */
   .diagnostic-result-box {
     grid-template-columns: 1fr;
     text-align: center;
+    gap: 16px;
   }
 
   .timeline-tracker {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 16px;
   }
 
   .timeline-step::before {
     display: none;
   }
 
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    gap: 14px;
-    text-align: center;
-  }
-
-  .tray-drawer {
-    max-width: 100%;
+  /* Modals & Drawers - Responsive Overlay */
+  .vip-modal-overlay {
+    padding: 12px;
   }
 
   .vip-pass-card {
-    padding: 24px;
+    width: 100%;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px 16px;
+    border-radius: var(--radius-lg);
   }
 
-  .sizer-box {
-    padding: 24px 16px;
+  .quick-modal-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
   }
 
+  .tray-drawer {
+    width: 100vw;
+    max-width: 100vw;
+  }
+
+  .tray-drawer-header,
+  .tray-drawer-footer {
+    padding: 16px;
+  }
+
+  .tray-items-list {
+    padding: 16px;
+  }
+
+  /* Map Container */
   .map-container {
-    height: 350px;
+    height: 320px;
   }
 
   .map-action-overlay {
     flex-direction: column;
     gap: 10px;
-    text-align: center;
-  }
-}
-
-/* Extra Small Phones (max-width: 480px) */
-@media (max-width: 480px) {
-  .hero-title {
-    font-size: 1.85rem;
-  }
-
-  .hero-stats {
-    grid-template-columns: 1fr;
-    gap: 14px;
+    padding: 14px;
     text-align: center;
   }
 
-  .btn-primary, .btn-secondary, .btn-whatsapp {
+  .map-action-overlay .btn-primary,
+  .map-action-overlay .btn-whatsapp {
     width: 100%;
     justify-content: center;
   }
 
-  .hero-cta-group {
+  /* Footer */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-bottom {
     flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  /* Admin Tables Responsive Scroll */
+  .admin-table-wrap {
     width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    display: block;
+    margin-top: 12px;
+  }
+
+  .admin-table {
+    min-width: 600px;
+  }
+}
+
+/* ==========================================================================
+   3. EXTRA SMALL PHONES (max-width: 480px)
+   ========================================================================== */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.8rem;
+  }
+
+  .hero-carousel-track {
+    height: 390px;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .stat-item {
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: var(--radius-sm);
+  }
+
+  .carousel-overlay-actions {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .carousel-btn-order,
+  .carousel-btn-tray {
+    padding: 8px 12px;
+    font-size: 0.78rem;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-whatsapp,
+  .btn-porter-delivery {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+  }
+
+  .watch-card-actions,
+  .card-actions {
+    grid-template-columns: 1fr;
+    gap: 6px;
   }
 }
