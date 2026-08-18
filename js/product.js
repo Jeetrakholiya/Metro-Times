@@ -44,19 +44,25 @@ const ProductPage = {
     }
 
     if (!Array.isArray(watch.images)) {
-      watch.images = watch.image ? [watch.image] : [];
+      watch.images = [];
     }
 
     // Filter out invalid/empty entries
     watch.images = watch.images.filter(img => typeof img === 'string' && img.trim().length > 0);
 
-    // Fallback to primary image if images array is empty
+    // If watch.image exists and is not present in watch.images, place it at index 0!
+    if (watch.image && typeof watch.image === 'string' && watch.image.trim().length > 0) {
+      if (!watch.images.includes(watch.image)) {
+        watch.images.unshift(watch.image);
+      }
+    }
+
+    // Fallback if images array is empty
     if (watch.images.length === 0 && watch.image) {
       watch.images = [watch.image];
     }
 
-    // Set primary image to images[0]
-    if (watch.images.length > 0 && (!watch.image || !watch.images.includes(watch.image))) {
+    if (watch.images.length > 0) {
       watch.image = watch.images[0];
     }
   },

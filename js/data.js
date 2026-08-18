@@ -349,6 +349,10 @@ const MetroStorage = {
             }
             updated = true;
           }
+          if (w.image && Array.isArray(w.images) && !w.images.includes(w.image)) {
+            w.images.unshift(w.image);
+            updated = true;
+          }
         });
         if (!parsed.some(w => w.id === 'CW-104')) {
           const cw104 = INITIAL_WATCHES.find(w => w.id === 'CW-104');

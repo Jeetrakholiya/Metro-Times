@@ -340,15 +340,15 @@ const AdminApp = {
     document.getElementById('watchStrapInput').value = w.strap || '';
     document.getElementById('watchDescInput').value = w.description || '';
 
-    // Populate multiple images
-    if (w.images && Array.isArray(w.images) && w.images.length > 0) {
-      this.uploadedImages = [...w.images];
-    } else if (w.image) {
-      this.uploadedImages = [w.image];
-    } else {
-      this.uploadedImages = [];
+    // Populate multiple images ensuring primary cover is at index 0
+    let imgs = [];
+    if (w.images && Array.isArray(w.images)) {
+      imgs = [...w.images];
     }
-
+    if (w.image && !imgs.includes(w.image)) {
+      imgs.unshift(w.image);
+    }
+    this.uploadedImages = imgs;
     this.currentUploadedImage = this.uploadedImages[0] || null;
     this.renderAdminPhotoThumbnails();
 
