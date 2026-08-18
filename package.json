@@ -1,0 +1,30 @@
+{
+  "name": "metro-times-horology",
+  "version": "2.0.0",
+  "description": "Metro Times Watch Boutique & Horology Clinic - Fullstack MongoDB & Express Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "watch",
+    "boutique",
+    "horology",
+    "porter-delivery",
+    "mongodb",
+    "express",
+    "jwt",
+    "surat"
+  ],
+  "author": "Metro Times Since 1995",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.3.1"
+  }
+}

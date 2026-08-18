@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Watch Vault — Metro Times Since 1995</title>
+  <meta name="description" content="Explore Crony and Discovery watches. Order online with same-day Porter delivery in Surat or curate your velvet tray for in-person fitting." />
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+      <div class="live-status" id="liveStoreStatus">
+        <span class="pulse-dot"></span> <strong>Boutique Open in Surat</strong> &bull; Same-Day Porter Delivery
+      </div>
+      <div class="announcement-links">
+        <span class="porter-badge-pill"><i class="fas fa-truck-fast"></i> Delivery Partner: Porter</span>
+        <a href="contact.html"><i class="fas fa-map-marker-alt text-gold"></i> Surat, Gujarat</a>
+        <a href="tel:+916354310153"><i class="fas fa-phone-alt text-gold"></i> +91 63543 10153</a>
+        <a href="admin.html" style="opacity: 0.65;"><i class="fas fa-lock"></i> Staff Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <img src="images/logo.jpg" alt="Metro Times Since 1995" class="brand-logo-img" />
+        <div class="logo-text">
+          <span class="logo-title">METRO TIMES</span>
+          <span class="logo-tagline">SINCE 1995 &bull; SURAT</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="collections.html" class="nav-link active">The Watch Vault</a></li>
+        <li><a href="services.html" class="nav-link">Horology Clinic & Repair</a></li>
+        <li><a href="contact.html" class="nav-link">Visit & Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- User Account / Sign In Container -->
+        <div id="userNavAuthContainer"></div>
+
+        <button class="tray-button" onclick="TrayEngine.openDrawer()">
+          <i class="fas fa-shopping-bag"></i>
+          <span>Cart & Tray</span>
+          <span class="tray-badge tray-badge-count">0</span>
+        </button>
+
+        <a href="https://wa.me/916354310153?text=Hello%20Metro%20Times,%20I%20would%20like%20to%20inquire%20about%20your%20watch%20collection." target="_blank" class="btn-whatsapp" style="padding: 9px 16px; font-size: 0.85rem;">
+          <i class="fab fa-whatsapp"></i> VIP Chat
+        </a>
+
+        <button class="mobile-toggle" aria-label="Toggle Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="section" style="padding: 60px 0 20px;">
+    <div class="container" style="text-align: center;">
+      <span class="section-tag"><i class="fas fa-layer-group"></i> Curated Collections</span>
+      <h1 class="section-title">The Curated Watch Vault</h1>
+      <p class="section-subtitle">
+        Order online for <strong>Same-Day Porter Delivery in Surat</strong> or reserve your timepieces for a personal <strong>Velvet Tray</strong> fitting at our showroom.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Catalog Section -->
+  <section class="section" style="padding-top: 20px;">
+    <div class="container">
+      
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="filter-categories" id="categoryFilterContainer">
+          <button class="filter-chip active" data-filter="all">All Watches</button>
+          <button class="filter-chip" data-filter="Men">Men's Edition</button>
+          <button class="filter-chip" data-filter="Women">Women's Edition</button>
+          <button class="filter-chip" data-filter="Automatic">Skeleton & Automatic</button>
+          <button class="filter-chip" data-filter="Chronograph">Chronographs</button>
+          <button class="filter-chip" data-filter="Sport">Sport / GMT</button>
+          <button class="filter-chip" data-filter="brand-crony">Crony Watches</button>
+          <button class="filter-chip" data-filter="brand-discovery">Discovery Watch Co</button>
+        </div>
+
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="watchSearchInput" placeholder="Search by model, IPG, size..." />
+        </div>
+      </div>
+
+      <!-- Watch Catalog Grid -->
+      <div class="catalog-grid" id="fullCatalogGrid">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Wrist Sizer & Comparator Tool -->
+      <div class="sizer-box" id="sizerTool">
+        <div class="section-header" style="margin-bottom: 30px;">
+          <span class="section-tag"><i class="fas fa-ruler"></i> Interactive Wrist Fitting Tool</span>
+          <h2 class="font-serif" style="font-size: 2rem;">Case Diameter & Lug Comparison</h2>
+          <p class="section-subtitle">
+            Select a dial diameter to visualize proportions on your wrist before ordering online or trying in-store.
+          </p>
+        </div>
+
+        <div class="sizer-controls">
+          <button class="sizer-btn" data-size="32" onclick="WristSizer.setSize(32)">32mm (Petite Elegance)</button>
+          <button class="sizer-btn" data-size="39" onclick="WristSizer.setSize(39)">39mm (Vintage Midsize)</button>
+          <button class="sizer-btn active" data-size="41" onclick="WristSizer.setSize(41)">41mm (Golden Standard)</button>
+          <button class="sizer-btn" data-size="43" onclick="WristSizer.setSize(43)">43mm (Chronograph)</button>
+          <button class="sizer-btn" data-size="44" onclick="WristSizer.setSize(44)">44mm (Tactical / Sport)</button>
+        </div>
+
+        <div class="sizer-stage">
+          <div class="sizer-dial-render" id="sizerDialVisual" style="width: 202px; height: 202px;">
+            <span class="sizer-dimension-label" id="sizerDiameterText">41 mm</span>
+            <span style="font-size: 0.75rem; color: var(--silver-light); z-index: 2; margin-top: 2px;">JAPAN CALIBER</span>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+          <p id="sizerGuideText" style="color: var(--silver-light); font-size: 0.95rem; font-weight: 500;">
+            Modern Golden Standard / Most Popular Men's Proportion (Optimal for 6.5" - 7.5" wrists)
+          </p>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px;">
+            *All orders include free pin removal tools or complimentary in-store link sizing at our Surat store.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DUAL CART & VELVET TRAY DRAWER -->
+  <div class="tray-drawer-overlay" id="trayDrawerOverlay" onclick="TrayEngine.closeDrawer()"></div>
+  <aside class="tray-drawer" id="trayDrawer">
+    <div class="tray-mode-tabs">
+      <div class="tray-mode-tab porter-tab active" data-mode="delivery" onclick="TrayEngine.setMode('delivery')">
+        <i class="fas fa-truck-fast"></i> Home Delivery (Porter)
+      </div>
+      <div class="tray-mode-tab" data-mode="tryon" onclick="TrayEngine.setMode('tryon')">
+        <i class="fas fa-gem"></i> In-Store Try-On Tray
+      </div>
+    </div>
+
+    <div class="tray-drawer-header">
+      <div class="tray-drawer-title" id="trayDrawerTitleText">
+        <i class="fas fa-shopping-bag text-platinum"></i>
+        <span>My Selected Timepieces</span>
+      </div>
+      <button class="btn-close-drawer" onclick="TrayEngine.closeDrawer()">&times;</button>
+    </div>
+
+    <div class="tray-items-list" id="trayItemsList"></div>
+
+    <div class="tray-drawer-footer" id="trayDrawerFooter">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <span style="color: var(--text-secondary); font-size: 0.9rem;">Cart Total:</span>
+        <span class="watch-price" id="trayEstTotal">₹ 0</span>
+      </div>
+      <div id="trayActionContainer"></div>
+    </div>
+  </aside>
+
+  <!-- VIP Pass Modal (In-Store Mode) -->
+  <div class="vip-modal-overlay" id="vipPassModal">
+    <div class="vip-pass-card">
+      <button class="btn-close-drawer" style="position: absolute; top: 20px; right: 20px;" onclick="TrayEngine.closeVipModal()">&times;</button>
+      <div class="vip-pass-header" style="text-align: center; margin-bottom: 20px;">
+        <img src="images/logo.jpg" alt="Metro Times Logo" class="auth-modal-logo" />
+        <span class="pass-id" id="vipPassCode">VIP-MT-000000</span>
+        <h2 class="font-serif" style="font-size: 1.5rem; margin-top: 4px;">In-Store Velvet Tray Pass</h2>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">Metro Times Boutique &bull; Surat, Gujarat</p>
+      </div>
+      <div class="vip-pass-items" id="vipPassItemsList"></div>
+      <div class="vip-qr-container">
+        <div class="qr-canvas-box"><canvas id="vipQrCanvas"></canvas></div>
+        <p style="font-size: 0.75rem; color: var(--text-muted);">Show this QR code upon arrival at our Surat counter</p>
+      </div>
+      <div class="vip-form-group">
+        <label for="vipCustName">Your Name:</label>
+        <input type="text" id="vipCustName" placeholder="e.g. Rahul Sharma" />
+      </div>
+      <div class="vip-form-group">
+        <label for="vipVisitDate">Preferred Date of Store Visit:</label>
+        <input type="date" id="vipVisitDate" />
+      </div>
+      <button class="btn-whatsapp" style="width: 100%; justify-content: center;" onclick="TrayEngine.sendWhatsAppSlip()">
+        <i class="fab fa-whatsapp"></i> Confirm & Send Reservation to Store
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="brand-logo" style="margin-bottom: 16px;">
+          <img src="images/logo.jpg" alt="Metro Times Logo" class="brand-logo-img" />
+          <div class="logo-text">
+            <span class="logo-title">METRO TIMES</span>
+            <span class="logo-tagline">SINCE 1995 &bull; SURAT</span>
+          </div>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; line-height: 1.7; margin-bottom: 20px; max-width: 320px;">
+          Elevating timekeeping with authentic Indian craftsmanship and Japanese engineering. Official retailers for Crony Watches & Discovery Watch Co.
+        </p>
+        <div style="display: flex; gap: 14px;">
+          <a href="https://www.facebook.com/discoverywatchcompany/" target="_blank" class="btn-quick-spec" title="Discovery Watch Co Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://cronywatches.com/" target="_blank" class="btn-quick-spec" title="Crony Watches"><i class="fas fa-globe"></i></a>
+          <a href="https://maps.app.goo.gl/R1JGJWJaqTsx593r5" target="_blank" class="btn-quick-spec" title="Google Maps"><i class="fas fa-map-marker-alt"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shopping & Delivery</h4>
+        <ul>
+          <li><a href="collections.html">The Watch Vault</a></li>
+          <li><a href="javascript:void(0)" onclick="TrayEngine.openDrawer('delivery')">Order Online (Porter)</a></li>
+          <li><a href="#sizerTool">Wrist Sizing Comparator</a></li>
+          <li><a href="javascript:void(0)" onclick="TrayEngine.openDrawer('tryon')">Velvet Tray In-Store Pass</a></li>
+          <li><a href="javascript:void(0)" onclick="AuthEngine.openAuthModal('dashboard')">My Account & Orders</a></li>
+          <li><a href="contact.html">Store Location</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services & Repair</h4>
+        <ul>
+          <li><a href="services.html">Battery Replacement</a></li>
+          <li><a href="services.html">Sapphire Crystal Fit</a></li>
+          <li><a href="services.html">Automatic Overhaul</a></li>
+          <li><a href="services.html">Laser Polishing</a></li>
+          <li><a href="services.html#jobTracker">Track Repair Status</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Boutique & Delivery Hub</h4>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+          <i class="fas fa-phone-alt text-gold"></i> <a href="tel:+916354310153" style="color:#f8fafc; font-weight:700;">+91 63543 10153</a>
+        </p>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+          <i class="fas fa-map-pin text-gold"></i> Metro Times, Surat, Gujarat, India
+        </p>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px;">
+          <i class="fas fa-clock text-gold"></i> Mon - Sun: 10:00 AM - 9:30 PM
+        </p>
+        <a href="https://maps.app.goo.gl/R1JGJWJaqTsx593r5" target="_blank" class="btn-secondary" style="font-size: 0.82rem; padding: 8px 14px;">
+          <i class="fas fa-directions"></i> Open in Google Maps
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 1995–2026 Metro Times Watch Boutique. Delivery by Porter Express &bull; Call: +91 63543 10153</p>
+      <p><a href="admin.html" style="color: var(--text-muted);"><i class="fas fa-lock"></i> Store Admin Portal</a></p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tray.js"></script>
+
+  <script>
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    function renderCatalog() {
+      const grid = document.getElementById('fullCatalogGrid');
+      if (!grid) return;
+
+      const watches = window.MetroStorage.getWatches();
+
+      const filtered = watches.filter(w => {
+        let matchesFilter = true;
+        if (currentFilter === 'brand-crony') matchesFilter = w.brand.includes('Crony');
+        else if (currentFilter === 'brand-discovery') matchesFilter = w.brand.includes('Discovery');
+        else if (currentFilter !== 'all') matchesFilter = (w.category === currentFilter);
+
+        let matchesSearch = true;
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          matchesSearch = w.name.toLowerCase().includes(q) ||
+                          w.brand.toLowerCase().includes(q) ||
+                          w.description.toLowerCase().includes(q) ||
+                          w.strap.toLowerCase().includes(q) ||
+                          w.dialSize.toLowerCase().includes(q) ||
+                          w.movement.toLowerCase().includes(q);
+        }
+
+        return matchesFilter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--text-muted);">
+            <i class="fas fa-search" style="font-size: 2.5rem; color: rgba(226,232,240,0.3); margin-bottom: 16px;"></i>
+            <h3 class="font-serif" style="font-size: 1.3rem; margin-bottom: 8px;">No Timepieces Found</h3>
+            <p>Try clearing your search query or selecting a different category filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(w => `
+        <div class="watch-card">
+          <div class="watch-card-media">
+            <img src="${w.image}" alt="${w.name}" class="watch-card-img" />
+            <span class="watch-tag">${w.tag}</span>
+            <span class="watch-brand-tag">${w.brand}</span>
+          </div>
+          <div class="watch-card-body">
+            <h3 class="watch-name">${w.name}</h3>
+            <div class="watch-specs-row">
+              <span class="spec-badge"><i class="fas fa-ruler-combined"></i> ${w.dialSize}</span>
+              <span class="spec-badge"><i class="fas fa-cog"></i> ${w.category}</span>
+              <span class="spec-badge"><i class="fas fa-tint"></i> ${w.waterResistance}</span>
+            </div>
+            <div class="watch-card-price-row">
+              <div>
+                <div class="watch-price">${w.price}</div>
+                <span class="watch-price-note">Porter Delivery / In-Store</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="btn-buy-online" onclick="TrayEngine.addItem('${w.id}', 1, 'delivery')">
+                <i class="fas fa-truck-fast"></i> Order Online
+              </button>
+              <button class="btn-add-tray" onclick="TrayEngine.addItem('${w.id}', 1, 'tryon')">
+                <i class="fas fa-gem"></i> In-Store
+              </button>
+              <button class="btn-quick-spec" title="Full Horology Specs" onclick="openQuickView('${w.id}')">
+                <i class="fas fa-info"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      TrayEngine.updateUI();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCatalog();
+
+      document.querySelectorAll('#categoryFilterContainer .filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('#categoryFilterContainer .filter-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          currentFilter = chip.getAttribute('data-filter');
+          renderCatalog();
+        });
+      });
+
+      const searchInput = document.getElementById('watchSearchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value.trim();
+          renderCatalog();
+        });
+      }
+
+      window.addEventListener('metro_catalog_updated', () => {
+        renderCatalog();
+      });
+    });
+  </script>
+</body>
+</html>

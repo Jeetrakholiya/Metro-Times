@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horology Clinic & Watch Repair — Metro Times Since 1995</title>
+  <meta name="description" content="Master watch repair, Swiss/Japanese battery changes, sapphire crystal replacement, mechanical overhaul, and live job card tracking at Metro Times Surat." />
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+      <div class="live-status" id="liveStoreStatus">
+        <span class="pulse-dot"></span> <strong>Boutique & Repair Bench Open</strong> &bull; Walk-ins Welcome
+      </div>
+      <div class="announcement-links">
+        <span class="porter-badge-pill"><i class="fas fa-truck-fast"></i> Partner: Porter</span>
+        <a href="contact.html"><i class="fas fa-map-marker-alt text-gold"></i> Surat, Gujarat</a>
+        <a href="tel:+916354310153"><i class="fas fa-phone-alt text-gold"></i> +91 63543 10153</a>
+        <a href="admin.html" style="opacity: 0.65;"><i class="fas fa-lock"></i> Staff Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <img src="images/logo.jpg" alt="Metro Times Since 1995" class="brand-logo-img" />
+        <div class="logo-text">
+          <span class="logo-title">METRO TIMES</span>
+          <span class="logo-tagline">SINCE 1995 &bull; SURAT</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="collections.html" class="nav-link">The Watch Vault</a></li>
+        <li><a href="services.html" class="nav-link active">Horology Clinic & Repair</a></li>
+        <li><a href="contact.html" class="nav-link">Visit & Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- User Account / Sign In Container -->
+        <div id="userNavAuthContainer"></div>
+
+        <button class="tray-button" onclick="TrayEngine.openDrawer()">
+          <i class="fas fa-shopping-bag"></i>
+          <span>Cart & Tray</span>
+          <span class="tray-badge tray-badge-count">0</span>
+        </button>
+
+        <a href="https://wa.me/916354310153?text=Hello%20Metro%20Times,%20I%20have%20a%20watch%20repair%20inquiry." target="_blank" class="btn-whatsapp" style="padding: 9px 16px; font-size: 0.85rem;">
+          <i class="fab fa-whatsapp"></i> VIP Chat
+        </a>
+
+        <button class="mobile-toggle" aria-label="Toggle Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="section" style="padding: 60px 0 20px;">
+    <div class="container" style="text-align: center;">
+      <span class="section-tag"><i class="fas fa-microscope"></i> Master Watchmaking Bench</span>
+      <h1 class="section-title">Horology Clinic & Restoration</h1>
+      <p class="section-subtitle">
+        From 15-minute express battery replacement and pressure vacuum testing to full mechanical teardown and vintage restoration in Surat.
+      </p>
+    </div>
+  </header>
+
+  <!-- Interactive Diagnostic Wizard -->
+  <section class="section" style="padding-top: 20px;">
+    <div class="container">
+      
+      <div class="diagnostic-wizard-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; margin-bottom: 20px;">
+          <div>
+            <span class="section-tag" style="margin-bottom: 8px;"><i class="fas fa-bolt"></i> Interactive Bench Estimator</span>
+            <h2 class="font-serif" style="font-size: 1.8rem;">Select Your Watch Symptoms</h2>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+              Click the issues affecting your timepiece to receive an immediate bench assessment, turnaround time, and repair procedure.
+            </p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; color: var(--accent-green); font-size: 0.85rem; font-weight: 600;">
+            <i class="fas fa-shield-alt"></i> Genuine Parts & 1-Yr Warranty
+          </div>
+        </div>
+
+        <!-- Symptom Cards Grid -->
+        <div class="symptom-grid">
+          <div class="symptom-card" onclick="DiagnosticsEngine.toggleSymptom(this, 'battery')">
+            <div class="symptom-icon"><i class="fas fa-battery-empty"></i></div>
+            <h4>Dead / Stopped Ticking</h4>
+            <p>Second hand stationary or jumping every 4s (End of Life).</p>
+          </div>
+
+          <div class="symptom-card" onclick="DiagnosticsEngine.toggleSymptom(this, 'glass')">
+            <div class="symptom-icon"><i class="fas fa-shield-virus"></i></div>
+            <h4>Scratched / Broken Glass</h4>
+            <p>Cracked mineral glass, chips, or cloudy sapphire.</p>
+          </div>
+
+          <div class="symptom-card" onclick="DiagnosticsEngine.toggleSymptom(this, 'timing')">
+            <div class="symptom-icon"><i class="fas fa-stopwatch"></i></div>
+            <h4>Gaining / Losing Time</h4>
+            <p>Inaccurate rate (running ±1 to 10 mins fast or slow).</p>
+          </div>
+
+          <div class="symptom-card" onclick="DiagnosticsEngine.toggleSymptom(this, 'water')">
+            <div class="symptom-icon"><i class="fas fa-tint"></i></div>
+            <h4>Moisture / Fogging Inside</h4>
+            <p>Condensation or water droplets visible under dial crystal.</p>
+          </div>
+
+          <div class="symptom-card" onclick="DiagnosticsEngine.toggleSymptom(this, 'strap')">
+            <div class="symptom-icon"><i class="fas fa-cut"></i></div>
+            <h4>Loose / Broken Strap</h4>
+            <p>Needs links removed, clasp repaired, or leather replaced.</p>
+          </div>
+
+          <div class="symptom-card" onclick="DiagnosticsEngine.toggleSymptom(this, 'polish')">
+            <div class="symptom-icon"><i class="fas fa-sparkles"></i></div>
+            <h4>Scratches & Dull Metal</h4>
+            <p>Bezel swirl marks, scuffed gold, or worn bracelet patina.</p>
+          </div>
+        </div>
+
+        <!-- Live Calculated Diagnosis Box -->
+        <div class="diagnostic-result-box" id="diagResultBox">
+          <div style="text-align: center; width: 100%; color: var(--text-muted); padding: 10px 0;">
+            <i class="fas fa-hand-pointer text-platinum" style="font-size: 1.5rem; margin-bottom: 8px;"></i>
+            <p>Select one or more symptoms above to see your bench assessment, turnaround time, and repair procedure.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service Catalog Grid -->
+      <div class="section-header" style="margin-top: 70px;">
+        <span class="section-tag"><i class="fas fa-tools"></i> Service Menu</span>
+        <h2 class="section-title">Master Horology Bench Services</h2>
+        <p class="section-subtitle">
+          All service work is executed in-house using Swiss horology tools, synthetic Moebius lubricants, and digital pressure vacuum testers.
+        </p>
+      </div>
+
+      <div class="services-grid" id="servicesGrid"></div>
+
+      <!-- Live Job Card Status Tracker -->
+      <div class="tracker-box" id="jobTracker">
+        <div class="section-header" style="margin-bottom: 20px;">
+          <span class="section-tag"><i class="fas fa-search-location"></i> Offline Service Tracker</span>
+          <h2 class="font-serif" style="font-size: 2rem;">Track Your Watch Repair Status</h2>
+          <p class="section-subtitle">
+            Dropped your timepiece at our Surat store? Enter your Job Card Token (e.g. <code>MT-1042</code>) or phone number to view live bench progress.
+          </p>
+        </div>
+
+        <div class="tracker-search-row">
+          <input type="text" id="jobCardInput" placeholder="Enter Job Card (e.g. MT-1042)" value="MT-1042" />
+          <button class="btn-primary" onclick="DiagnosticsEngine.trackJobCard()">
+            <i class="fas fa-search"></i> Check Status
+          </button>
+        </div>
+
+        <div id="jobCardResultContainer" style="display: none;"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DUAL CART & VELVET TRAY DRAWER -->
+  <div class="tray-drawer-overlay" id="trayDrawerOverlay" onclick="TrayEngine.closeDrawer()"></div>
+  <aside class="tray-drawer" id="trayDrawer">
+    <div class="tray-mode-tabs">
+      <div class="tray-mode-tab porter-tab active" data-mode="delivery" onclick="TrayEngine.setMode('delivery')">
+        <i class="fas fa-truck-fast"></i> Home Delivery (Porter)
+      </div>
+      <div class="tray-mode-tab" data-mode="tryon" onclick="TrayEngine.setMode('tryon')">
+        <i class="fas fa-gem"></i> In-Store Try-On Tray
+      </div>
+    </div>
+
+    <div class="tray-drawer-header">
+      <div class="tray-drawer-title" id="trayDrawerTitleText">
+        <i class="fas fa-shopping-bag text-platinum"></i>
+        <span>My Selected Timepieces</span>
+      </div>
+      <button class="btn-close-drawer" onclick="TrayEngine.closeDrawer()">&times;</button>
+    </div>
+
+    <div class="tray-items-list" id="trayItemsList"></div>
+
+    <div class="tray-drawer-footer" id="trayDrawerFooter">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <span style="color: var(--text-secondary); font-size: 0.9rem;">Cart Total:</span>
+        <span class="watch-price" id="trayEstTotal">₹ 0</span>
+      </div>
+      <div id="trayActionContainer"></div>
+    </div>
+  </aside>
+
+  <!-- VIP Pass Modal (In-Store Mode) -->
+  <div class="vip-modal-overlay" id="vipPassModal">
+    <div class="vip-pass-card">
+      <button class="btn-close-drawer" style="position: absolute; top: 20px; right: 20px;" onclick="TrayEngine.closeVipModal()">&times;</button>
+      <div class="vip-pass-header" style="text-align: center; margin-bottom: 20px;">
+        <img src="images/logo.jpg" alt="Metro Times Logo" class="auth-modal-logo" />
+        <span class="pass-id" id="vipPassCode">VIP-MT-000000</span>
+        <h2 class="font-serif" style="font-size: 1.5rem; margin-top: 4px;">In-Store Velvet Tray Pass</h2>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">Metro Times Boutique &bull; Surat, Gujarat</p>
+      </div>
+      <div class="vip-pass-items" id="vipPassItemsList"></div>
+      <div class="vip-qr-container">
+        <div class="qr-canvas-box"><canvas id="vipQrCanvas"></canvas></div>
+        <p style="font-size: 0.75rem; color: var(--text-muted);">Show this QR code upon arrival at our Surat counter</p>
+      </div>
+      <div class="vip-form-group">
+        <label for="vipCustName">Your Name:</label>
+        <input type="text" id="vipCustName" placeholder="e.g. Rahul Sharma" />
+      </div>
+      <div class="vip-form-group">
+        <label for="vipVisitDate">Preferred Date of Store Visit:</label>
+        <input type="date" id="vipVisitDate" />
+      </div>
+      <button class="btn-whatsapp" style="width: 100%; justify-content: center;" onclick="TrayEngine.sendWhatsAppSlip()">
+        <i class="fab fa-whatsapp"></i> Confirm & Send Reservation to Store
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="brand-logo" style="margin-bottom: 16px;">
+          <img src="images/logo.jpg" alt="Metro Times Logo" class="brand-logo-img" />
+          <div class="logo-text">
+            <span class="logo-title">METRO TIMES</span>
+            <span class="logo-tagline">SINCE 1995 &bull; SURAT</span>
+          </div>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; line-height: 1.7; margin-bottom: 20px; max-width: 320px;">
+          Elevating timekeeping with authentic Indian craftsmanship and Japanese engineering. Official retailers for Crony Watches & Discovery Watch Co.
+        </p>
+        <div style="display: flex; gap: 14px;">
+          <a href="https://www.facebook.com/discoverywatchcompany/" target="_blank" class="btn-quick-spec" title="Discovery Watch Co Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://cronywatches.com/" target="_blank" class="btn-quick-spec" title="Crony Watches"><i class="fas fa-globe"></i></a>
+          <a href="https://maps.app.goo.gl/R1JGJWJaqTsx593r5" target="_blank" class="btn-quick-spec" title="Google Maps"><i class="fas fa-map-marker-alt"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shopping & Delivery</h4>
+        <ul>
+          <li><a href="collections.html">The Watch Vault</a></li>
+          <li><a href="javascript:void(0)" onclick="TrayEngine.openDrawer('delivery')">Order Online (Porter)</a></li>
+          <li><a href="collections.html#sizerTool">Wrist Sizing Comparator</a></li>
+          <li><a href="javascript:void(0)" onclick="TrayEngine.openDrawer('tryon')">Velvet Tray In-Store Pass</a></li>
+          <li><a href="javascript:void(0)" onclick="AuthEngine.openAuthModal('dashboard')">My Account & Orders</a></li>
+          <li><a href="contact.html">Store Location</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services & Repair</h4>
+        <ul>
+          <li><a href="services.html">Battery Replacement</a></li>
+          <li><a href="services.html">Sapphire Crystal Fit</a></li>
+          <li><a href="services.html">Automatic Overhaul</a></li>
+          <li><a href="services.html">Laser Polishing</a></li>
+          <li><a href="#jobTracker">Track Repair Status</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Boutique & Delivery Hub</h4>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+          <i class="fas fa-phone-alt text-gold"></i> <a href="tel:+916354310153" style="color:#f8fafc; font-weight:700;">+91 63543 10153</a>
+        </p>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+          <i class="fas fa-map-pin text-gold"></i> Metro Times, Surat, Gujarat, India
+        </p>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px;">
+          <i class="fas fa-clock text-gold"></i> Mon - Sun: 10:00 AM - 9:30 PM
+        </p>
+        <a href="https://maps.app.goo.gl/R1JGJWJaqTsx593r5" target="_blank" class="btn-secondary" style="font-size: 0.82rem; padding: 8px 14px;">
+          <i class="fas fa-directions"></i> Open in Google Maps
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 1995–2026 Metro Times Watch Boutique. Delivery by Porter Express &bull; Call: +91 63543 10153</p>
+      <p><a href="admin.html" style="color: var(--text-muted);"><i class="fas fa-lock"></i> Store Admin Portal</a></p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tray.js"></script>
+  <script src="js/diagnostics.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('servicesGrid');
+      if (grid && window.INITIAL_SERVICES) {
+        grid.innerHTML = window.INITIAL_SERVICES.map(s => `
+          <div class="service-card">
+            <div class="service-icon-box">
+              <i class="fas fa-${s.icon === 'battery-charging' ? 'bolt' : s.icon === 'settings' ? 'cogs' : s.icon === 'scissors' ? 'link' : s.icon === 'award' ? 'crown' : 'shield-alt'}"></i>
+            </div>
+            <h3 class="service-name">${s.name}</h3>
+            <p class="service-tagline">${s.tagline}</p>
+            <ul class="service-features-list">
+              ${s.features.map(f => `<li><i class="fas fa-check"></i> <span>${f}</span></li>`).join('')}
+            </ul>
+            <div class="service-card-meta">
+              <div class="service-turnaround">
+                Turnaround: <strong>${s.turnaround}</strong>
+              </div>
+              <div style="font-family: var(--font-serif); font-size: 1rem; color: var(--gold-primary); font-weight: 700;">
+                ${s.priceEstimate}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      DiagnosticsEngine.trackJobCard();
+    });
+  </script>
+</body>
+</html>

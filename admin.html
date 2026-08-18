@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Control Center — Metro Times Since 1995</title>
+  <meta name="robots" content="noindex, nofollow" />
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body style="background: #050e0d;">
+
+  <!-- Admin Top Bar -->
+  <header style="background: #091a18; border-bottom: 1px solid var(--border-subtle); padding: 16px 24px;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+      <div class="brand-logo">
+        <img src="images/logo.jpg" alt="Metro Times Logo" class="brand-logo-img" />
+        <div class="logo-text">
+          <span class="logo-title">METRO TIMES &bull; ADMIN</span>
+          <span class="logo-tagline" style="color: #38bdf8;">Catalog, Users & Porter Logistics Hub</span>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <span class="spec-badge" style="color: var(--silver-light);">Official: +91 63543 10153</span>
+        <a href="index.html" class="btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">
+          <i class="fas fa-external-link-alt"></i> View Storefront
+        </a>
+        <button class="btn-secondary" style="padding: 8px 16px; font-size: 0.85rem; color: var(--accent-red); border-color: rgba(239,68,68,0.3);" onclick="AdminApp.logout()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login Modal / Screen -->
+  <div class="admin-login-wrap" id="adminLoginWrap">
+    <div class="admin-login-card">
+      <img src="images/logo.jpg" alt="Metro Times Logo" class="auth-modal-logo" style="width: 70px; height: 70px;" />
+      <h2 class="font-serif" style="font-size: 1.6rem; margin-bottom: 6px;">Staff Authorization</h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px;">
+        Enter security PIN to manage watch catalog, photo uploads, Porter delivery shipments, registered users & repair job tickets.
+      </p>
+
+      <div class="vip-form-group" style="text-align: left;">
+        <label>Admin Security PIN (Default: <code>1234</code>):</label>
+        <input type="password" id="adminPinInput" placeholder="Enter PIN..." style="font-size: 1.2rem; letter-spacing: 4px; text-align: center;" onkeypress="if(event.key==='Enter') AdminApp.login();" />
+      </div>
+
+      <button class="btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;" onclick="AdminApp.login()">
+        <i class="fas fa-unlock-alt"></i> Access Boutique Control
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Authenticated Admin Layout -->
+  <main class="container admin-layout" id="adminPanelWrap" style="display: none;">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <div class="admin-nav-item active" data-tab="catalog" onclick="AdminApp.switchTab('catalog')">
+        <i class="fas fa-watch"></i> Watch Catalog & Photos
+      </div>
+      <div class="admin-nav-item" data-tab="add-watch" onclick="AdminApp.switchTab('add-watch')">
+        <i class="fas fa-plus-circle"></i> Add New Watch Photo
+      </div>
+      <div class="admin-nav-item" data-tab="orders" onclick="AdminApp.switchTab('orders')">
+        <i class="fas fa-truck-fast" style="color: #38bdf8;"></i> Porter Online Orders
+      </div>
+      <div class="admin-nav-item" data-tab="jobs" onclick="AdminApp.switchTab('jobs')">
+        <i class="fas fa-tools"></i> Service Job Cards
+      </div>
+      <div class="admin-nav-item" data-tab="reservations" onclick="AdminApp.switchTab('reservations')">
+        <i class="fas fa-clipboard-list"></i> In-Store VIP Leads
+      </div>
+      <div class="admin-nav-item" data-tab="users" onclick="AdminApp.switchTab('users')">
+        <i class="fas fa-users" style="color: var(--accent-green);"></i> Registered Customers
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <section class="admin-content-area">
+      
+      <!-- TAB 1: WATCH CATALOG LIST -->
+      <div class="admin-tab-content" id="tab-catalog">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 14px;">
+          <div>
+            <h2 class="font-serif" style="font-size: 1.6rem;">Watch Showcase Catalog</h2>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">Manage timepieces displayed in the customer Watch Vault.</p>
+          </div>
+          <button class="btn-primary" onclick="AdminApp.switchTab('add-watch')">
+            <i class="fas fa-upload"></i> Upload New Watch
+          </button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Model / Ref</th>
+                <th>Brand</th>
+                <th>Showroom Price</th>
+                <th>Stock Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminCatalogTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: UPLOAD & ADD WATCH -->
+      <div class="admin-tab-content" id="tab-add-watch" style="display: none;">
+        <div style="margin-bottom: 24px;">
+          <h2 class="font-serif" style="font-size: 1.6rem;">Upload Watch & Publish to Showcase</h2>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">
+            Add watches with high-resolution photos. Uploaded images are compressed automatically and stored locally.
+          </p>
+        </div>
+
+        <form id="watchForm" onsubmit="event.preventDefault(); AdminApp.saveWatchFromForm();">
+          <input type="hidden" id="watchEditId" value="" />
+
+          <!-- Drag and Drop Photo Box -->
+          <div class="dropzone-upload" id="photoDropzone">
+            <input type="file" id="photoFileInput" accept="image/*" style="display: none;" />
+            <i class="fas fa-cloud-upload-alt text-platinum" style="font-size: 2.5rem; margin-bottom: 12px;"></i>
+            <h4 style="font-size: 1.1rem; margin-bottom: 4px;">Drag & Drop Watch Photo Here</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">or click to browse from your device (PNG, JPG, WEBP)</p>
+            <span class="spec-badge">Auto-compressed for ultra fast loading</span>
+          </div>
+
+          <!-- Uploaded Photo Preview -->
+          <div id="uploadedPhotoPreview" style="display: none; margin-bottom: 24px; text-align: center; background: rgba(255,255,255,0.02); border: 1px solid var(--border-platinum); padding: 14px; border-radius: var(--radius-md);">
+            <p style="font-size: 0.8rem; color: var(--silver-light); margin-bottom: 8px;">Active Photo Selected:</p>
+            <img id="previewImgEl" src="" alt="Preview" style="max-height: 180px; margin: 0 auto; border-radius: var(--radius-sm);" />
+          </div>
+
+          <div class="vip-form-group">
+            <label>Or Direct Image URL (Fallback):</label>
+            <input type="url" id="watchImageUrlInput" placeholder="https://example.com/watch-photo.jpg" />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; margin-bottom: 16px;" class="quick-modal-grid">
+            <div class="vip-form-group" style="margin-bottom: 0;">
+              <label>Timepiece / Model Name *</label>
+              <input type="text" id="watchNameInput" required placeholder="e.g. Crony Grand Complication Gold" />
+            </div>
+            <div class="vip-form-group" style="margin-bottom: 0;">
+              <label>Brand Collection *</label>
+              <select id="watchBrandSelect">
+                <option value="Crony Watches">Crony Watches (Rajkot Heritage / IPG)</option>
+                <option value="Discovery Watch Co">Discovery Watch Co (Precision Chrono)</option>
+                <option value="Metro Times Heritage">Metro Times In-House Masterpiece</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px;" class="quick-modal-grid">
+            <div class="vip-form-group" style="margin-bottom: 0;">
+              <label>Category *</label>
+              <select id="watchCategorySelect">
+                <option value="Men">Men's Classic / Dress</option>
+                <option value="Women">Women's Diamond & Elegance</option>
+                <option value="Automatic">Skeleton & Automatic</option>
+                <option value="Chronograph">Chronograph Multi-function</option>
+                <option value="Sport">Sport / Tactical GMT</option>
+              </select>
+            </div>
+            <div class="vip-form-group" style="margin-bottom: 0;">
+              <label>Showroom Price (INR) *</label>
+              <input type="text" id="watchPriceInput" required placeholder="e.g. ₹ 14,500" />
+            </div>
+            <div class="vip-form-group" style="margin-bottom: 0;">
+              <label>Dial Case Size (mm) *</label>
+              <input type="text" id="watchSizeInput" required placeholder="e.g. 41mm" />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;" class="quick-modal-grid">
+            <div class="vip-form-group" style="margin-bottom: 0;">
+              <label>Movement Engine</label>
+              <input type="text" id="watchMovementInput" placeholder="e.g. Japanese Miyota Automatic 21J" />
+            </div>
+            <div class="vip-form-group" style="margin-bottom: 0;">
+              <label>Strap & Bracelet Material</label>
+              <input type="text" id="watchStrapInput" placeholder="e.g. Solid IPG Gold Stainless Steel" />
+            </div>
+          </div>
+
+          <div class="vip-form-group" style="margin-bottom: 24px;">
+            <label>Horology Highlights & Description</label>
+            <textarea id="watchDescInput" rows="3" style="width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--border-glass); border-radius: var(--radius-sm); padding: 10px; color: var(--text-primary);" placeholder="Describe the finish, water resistance, and craftsmanship..."></textarea>
+          </div>
+
+          <div style="display: flex; gap: 12px;">
+            <button type="submit" class="btn-primary" id="btnSaveWatch">
+              <i class="fas fa-plus"></i> Publish Watch to Boutique Showcase
+            </button>
+            <button type="button" class="btn-secondary" onclick="AdminApp.resetWatchForm()">
+              <i class="fas fa-undo"></i> Reset Form
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 3: PORTER ONLINE ORDERS & SHIPMENTS -->
+      <div class="admin-tab-content" id="tab-orders" style="display: none;">
+        <div style="margin-bottom: 24px;">
+          <h2 class="font-serif" style="font-size: 1.6rem;">Online Orders & Porter Shipments</h2>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">
+            Manage doorstep delivery orders dispatched via Porter Express in Surat and insured courier pan-India.
+          </p>
+        </div>
+
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer & Address</th>
+                <th>Items & Total</th>
+                <th>Logistics Partner</th>
+                <th>Fulfillment Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: SERVICE JOB CARDS -->
+      <div class="admin-tab-content" id="tab-jobs" style="display: none;">
+        <div style="margin-bottom: 24px;">
+          <h2 class="font-serif" style="font-size: 1.6rem;">Master Horology Job Cards</h2>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">
+            Log in-store watch drop-offs and update repair progress. Customers track this live on the website.
+          </p>
+        </div>
+
+        <!-- Add Job Card Form -->
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); padding: 20px; border-radius: var(--radius-lg); margin-bottom: 30px;">
+          <h3 class="font-serif" style="font-size: 1.15rem; margin-bottom: 14px; color: var(--silver-light);">
+            <i class="fas fa-plus-circle"></i> Create New Repair Job Card
+          </h3>
+
+          <form id="jobCardForm" onsubmit="event.preventDefault(); AdminApp.saveJobCardFromForm();">
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 14px;" class="quick-modal-grid">
+              <div class="vip-form-group" style="margin-bottom: 0;">
+                <label>Customer Name *</label>
+                <input type="text" id="jobCustName" required placeholder="e.g. Anand Mehta" />
+              </div>
+              <div class="vip-form-group" style="margin-bottom: 0;">
+                <label>Phone Number *</label>
+                <input type="tel" id="jobPhone" required placeholder="e.g. 63543 10153" />
+              </div>
+              <div class="vip-form-group" style="margin-bottom: 0;">
+                <label>Watch Model & Brand *</label>
+                <input type="text" id="jobWatchModel" required placeholder="e.g. Crony Sovereign Gold" />
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; margin-bottom: 14px;" class="quick-modal-grid">
+              <div class="vip-form-group" style="margin-bottom: 0;">
+                <label>Service / Repair Requested</label>
+                <input type="text" id="jobServiceType" placeholder="e.g. Sapphire Glass Replacement + Pressure Seal" />
+              </div>
+              <div class="vip-form-group" style="margin-bottom: 0;">
+                <label>Initial Bench Status</label>
+                <select id="jobStatusSelect">
+                  <option value="received">Received & Logged</option>
+                  <option value="in-progress">In-Progress (Disassembly)</option>
+                  <option value="calibrating">Calibrating / Rate Testing</option>
+                  <option value="ready">Ready for Collection</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="vip-form-group" style="margin-bottom: 16px;">
+              <label>Horologist Bench Diagnostic Notes</label>
+              <input type="text" id="jobNotes" placeholder="e.g. Movement stripped and placed in ultrasonic bath." />
+            </div>
+
+            <button type="submit" class="btn-primary" style="font-size: 0.85rem;">
+              <i class="fas fa-ticket-alt"></i> Generate Job Card & Token
+            </button>
+          </form>
+        </div>
+
+        <!-- Active Job Cards Table -->
+        <h3 class="font-serif" style="font-size: 1.2rem; margin-bottom: 12px;">Active Service Job Cards</h3>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Job Token</th>
+                <th>Client</th>
+                <th>Timepiece & Issue</th>
+                <th>Live Status</th>
+                <th>Est. Ready</th>
+              </tr>
+            </thead>
+            <tbody id="adminJobsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 5: VIP RESERVATIONS & LEADS -->
+      <div class="admin-tab-content" id="tab-reservations" style="display: none;">
+        <div style="margin-bottom: 24px;">
+          <h2 class="font-serif" style="font-size: 1.6rem;">VIP In-Store Tray Reservations</h2>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">
+            Customer trays shortlisted online for offline fitting at the Surat showroom.
+          </p>
+        </div>
+
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Pass Code</th>
+                <th>Customer</th>
+                <th>Preferred Visit Date</th>
+                <th>Shortlisted Watches</th>
+                <th>WhatsApp Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminReservationsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 6: REGISTERED CUSTOMERS -->
+      <div class="admin-tab-content" id="tab-users" style="display: none;">
+        <div style="margin-bottom: 24px;">
+          <h2 class="font-serif" style="font-size: 1.6rem;">Registered Customer Accounts</h2>
+          <p style="font-size: 0.85rem; color: var(--text-secondary);">
+            Customer logins registered on the storefront for VIP fitting & Porter order dispatch.
+          </p>
+        </div>
+
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Customer & ID</th>
+                <th>Phone Number</th>
+                <th>Email Address</th>
+                <th>Member Since</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tray.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metro Times Since 1995 — Luxury Watch Boutique & Porter Delivery</title>
+  <meta name="description" content="Official Metro Times since 1995. Shop Crony and Discovery watches online with same-day Porter delivery in Surat or reserve your velvet tray for bespoke offline fitting." />
+  
+  <!-- Favicon & Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+      <div class="live-status" id="liveStoreStatus">
+        <span class="pulse-dot"></span> <strong>Boutique Open in Surat</strong> &bull; Same-Day Porter Delivery Active
+      </div>
+      <div class="announcement-links">
+        <span class="porter-badge-pill"><i class="fas fa-truck-fast"></i> Partner: Porter Express</span>
+        <a href="contact.html"><i class="fas fa-map-marker-alt text-gold"></i> Surat, Gujarat</a>
+        <a href="tel:+916354310153"><i class="fas fa-phone-alt text-gold"></i> +91 63543 10153</a>
+        <a href="admin.html" style="opacity: 0.65;"><i class="fas fa-lock"></i> Staff Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <img src="images/logo.jpg" alt="Metro Times Since 1995" class="brand-logo-img" />
+        <div class="logo-text">
+          <span class="logo-title">METRO TIMES</span>
+          <span class="logo-tagline">SINCE 1995 &bull; SURAT</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="collections.html" class="nav-link">The Watch Vault</a></li>
+        <li><a href="services.html" class="nav-link">Horology Clinic & Repair</a></li>
+        <li><a href="contact.html" class="nav-link">Visit & Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- User Account / Sign In Container -->
+        <div id="userNavAuthContainer">
+          <!-- Rendered via auth.js -->
+        </div>
+
+        <!-- Dual Cart & Velvet Tray Floating Pill -->
+        <button class="tray-button" onclick="TrayEngine.openDrawer()">
+          <i class="fas fa-shopping-bag"></i>
+          <span>Cart & Tray</span>
+          <span class="tray-badge tray-badge-count">0</span>
+        </button>
+
+        <a href="https://wa.me/916354310153?text=Hello%20Metro%20Times,%20I%20would%20like%20to%20inquire%20about%20your%20watch%20collection." target="_blank" class="btn-whatsapp" style="padding: 9px 16px; font-size: 0.85rem;">
+          <i class="fab fa-whatsapp"></i> VIP Chat
+        </a>
+
+        <button class="mobile-toggle" aria-label="Toggle Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge-group">
+          <span class="hero-badge"><i class="fas fa-crown"></i> Heritage Since 1995</span>
+          <span class="porter-badge-pill" style="font-size: 0.8rem;"><i class="fas fa-truck-fast"></i> Same-Day Delivery via Porter</span>
+          <span class="hero-badge"><i class="fas fa-shield-alt"></i> Crony & Discovery</span>
+        </div>
+
+        <h1 class="hero-title">
+          Timeless Horology. <br />
+          <span class="text-silver-gradient">Doorstep or In-Store.</span>
+        </h1>
+
+        <p class="hero-description">
+          Welcome to Metro Times — serving watch connoisseurs since 1995. Order online with <strong>same-day Porter express delivery in Surat</strong>, or reserve timepieces for an exclusive velvet tray fitting at our Surat boutique.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="collections.html" class="btn-primary">
+            <i class="fas fa-compass"></i> Explore Watch Vault
+          </a>
+          <button class="btn-porter-delivery" onclick="TrayEngine.openDrawer('delivery')">
+            <i class="fas fa-truck-fast"></i> Order with Porter
+          </button>
+          <a href="services.html" class="btn-secondary">
+            <i class="fas fa-tools"></i> Watch Repair Bench
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h4>1995</h4>
+            <p>Horology Legacy in Surat</p>
+          </div>
+          <div class="stat-item">
+            <h4>Porter</h4>
+            <p>Same-Day Express Delivery</p>
+          </div>
+          <div class="stat-item">
+            <h4>1-Year</h4>
+            <p>Comprehensive Warranty</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Hero Watch Carousel -->
+      <div class="hero-carousel-container">
+        <!-- Progress Indicator Dots -->
+        <div class="carousel-indicators">
+          <div class="carousel-dot active" title="Crony Phantom Open-Heart"></div>
+          <div class="carousel-dot" title="Crony Celestial Skeleton Gold"></div>
+          <div class="carousel-dot" title="Crony Royal Sovereign IPG"></div>
+        </div>
+
+        <!-- Track & Slides -->
+        <div class="hero-carousel-track">
+          
+          <!-- Slide 1: Black Open-Heart -->
+          <div class="hero-carousel-slide active" data-watch-id="CW-104">
+            <span class="carousel-top-badge"><i class="fas fa-crown text-gold"></i> Open-Heart Edition</span>
+            <img src="images/crony_black_openheart.jpg" alt="Crony Phantom Open-Heart Automatic" class="hero-carousel-img" />
+            <div class="hero-carousel-overlay">
+              <div class="carousel-overlay-info">
+                <div class="carousel-overlay-title">CRONY PHANTOM OPEN-HEART</div>
+                <div class="carousel-overlay-sub">
+                  <span>Japanese 21-Jewel Caliber &bull;</span>
+                  <span class="carousel-overlay-price">₹ 14,800</span>
+                </div>
+              </div>
+              <div class="carousel-overlay-actions">
+                <button class="carousel-btn-order" onclick="TrayEngine.addItem('CW-104', 1, 'delivery')">
+                  <i class="fas fa-shopping-bag"></i> Order
+                </button>
+                <button class="carousel-btn-tray" title="Try-On in Surat Showroom" onclick="TrayEngine.addItem('CW-104', 1, 'tryon')">
+                  <i class="fas fa-gem"></i> Tray
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2: Gold Skeleton -->
+          <div class="hero-carousel-slide" data-watch-id="CW-102">
+            <span class="carousel-top-badge"><i class="fas fa-gem text-gold"></i> 18K IPG Gold Masterpiece</span>
+            <img src="images/crony_gold_skeleton.jpg" alt="Crony Celestial Skeleton Gold" class="hero-carousel-img" />
+            <div class="hero-carousel-overlay">
+              <div class="carousel-overlay-info">
+                <div class="carousel-overlay-title">CRONY CELESTIAL SKELETON GOLD</div>
+                <div class="carousel-overlay-sub">
+                  <span>Full Architectural Openwork &bull;</span>
+                  <span class="carousel-overlay-price">₹ 15,400</span>
+                </div>
+              </div>
+              <div class="carousel-overlay-actions">
+                <button class="carousel-btn-order" onclick="TrayEngine.addItem('CW-102', 1, 'delivery')">
+                  <i class="fas fa-shopping-bag"></i> Order
+                </button>
+                <button class="carousel-btn-tray" title="Try-On in Surat Showroom" onclick="TrayEngine.addItem('CW-102', 1, 'tryon')">
+                  <i class="fas fa-gem"></i> Tray
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3: Royal Sovereign Hero -->
+          <div class="hero-carousel-slide" data-watch-id="CW-101">
+            <span class="carousel-top-badge"><i class="fas fa-bolt" style="color:#38bdf8;"></i> Porter Dispatch Ready</span>
+            <img src="images/crony_hero.webp" alt="Crony Royal Sovereign IPG Automatic" class="hero-carousel-img" />
+            <div class="hero-carousel-overlay">
+              <div class="carousel-overlay-info">
+                <div class="carousel-overlay-title">CRONY ROYAL SOVEREIGN IPG</div>
+                <div class="carousel-overlay-sub">
+                  <span>Japanese Automatic &bull; Emerald Dial &bull;</span>
+                  <span class="carousel-overlay-price">₹ 12,850</span>
+                </div>
+              </div>
+              <div class="carousel-overlay-actions">
+                <button class="carousel-btn-order" onclick="TrayEngine.addItem('CW-101', 1, 'delivery')">
+                  <i class="fas fa-shopping-bag"></i> Order
+                </button>
+                <button class="carousel-btn-tray" title="Try-On in Surat Showroom" onclick="TrayEngine.addItem('CW-101', 1, 'tryon')">
+                  <i class="fas fa-gem"></i> Tray
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Navigation Arrows -->
+        <button class="carousel-nav-btn carousel-nav-prev" title="Previous Watch" aria-label="Previous Slide">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-nav-btn carousel-nav-next" title="Next Watch" aria-label="Next Slide">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dual Shopping Concept Section -->
+  <section class="section" style="background: rgba(8, 23, 21, 0.45);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fas fa-sparkles"></i> Dual Luxury Experience</span>
+        <h2 class="section-title">Two Ways to Own Your Next Timepiece</h2>
+        <p class="section-subtitle">
+          Whether you want instant doorstep delivery in Surat via Porter or a hands-on boutique fitting, Metro Times delivers perfection.
+        </p>
+      </div>
+
+      <div class="concept-grid">
+        <div class="concept-card" style="border-color: rgba(0, 102, 245, 0.3);">
+          <div class="concept-step-number">01</div>
+          <div class="concept-icon" style="background: rgba(0, 102, 245, 0.15); color: #38bdf8;"><i class="fas fa-truck-fast"></i></div>
+          <h3>1. Porter Express Home Delivery</h3>
+          <p>
+            Add watches to your cart, enter your delivery address, and get <strong>Same-Day Porter Delivery in Surat</strong> (or 2-3 day insured courier across India). Cash on Delivery & UPI available.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-step-number">02</div>
+          <div class="concept-icon"><i class="fas fa-qrcode"></i></div>
+          <h3>2. Velvet Tray In-Store Pass</h3>
+          <p>
+            Prefer to feel the watch before buying? Add up to 6 models to your In-Store Velvet Tray, generate a VIP Pass, and our team will have them polished on a velvet tray when you visit our showroom.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <div class="concept-step-number">03</div>
+          <div class="concept-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>3. Complete Horology Protection</h3>
+          <p>
+            Every watch includes our official 1-Year warranty, tamper-proof packaging, complimentary bracelet link adjustments, and water-resistance pressure certification.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Timepiece Vault -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fas fa-star"></i> Curated Masterpieces</span>
+        <h2 class="section-title">Featured from Our Boutique</h2>
+        <p class="section-subtitle">
+          Explore signature pieces engineered with Japanese precision calibers, IPG ion gold finishes, and scratch-resistant sapphire shields.
+        </p>
+      </div>
+
+      <div class="catalog-grid" id="homeFeaturedGrid">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div style="text-align: center; margin-top: 50px;">
+        <a href="collections.html" class="btn-primary">
+          <i class="fas fa-arrow-right"></i> View Full Watch Vault & Sizer
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Porter Logistics Banner -->
+  <section class="section" style="padding: 40px 0; background: linear-gradient(90deg, rgba(0, 102, 245, 0.08) 0%, rgba(7, 19, 18, 0.9) 100%); border-top: 1px solid rgba(0, 102, 245, 0.2); border-bottom: 1px solid rgba(0, 102, 245, 0.2);">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px;">
+      <div style="display: flex; align-items: center; gap: 18px;">
+        <div style="width: 56px; height: 56px; background: var(--porter-gradient); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.6rem; box-shadow: 0 4px 15px rgba(0,102,245,0.4);">
+          <i class="fas fa-truck-fast"></i>
+        </div>
+        <div>
+          <h3 class="font-serif" style="font-size: 1.3rem;">Official Delivery Partner: Porter Express</h3>
+          <p style="color: var(--text-secondary); font-size: 0.88rem;">
+            Lightning-fast delivery across Surat within hours. Tamper-evident luxury watch boxes with real-time dispatch tracking.
+          </p>
+        </div>
+      </div>
+      <div>
+        <button class="btn-porter-delivery" onclick="TrayEngine.openDrawer('delivery')">
+          <i class="fas fa-shopping-cart"></i> Start Online Order
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- In-Store Offline Perks -->
+  <section class="section">
+    <div class="container">
+      <div class="sizer-box" style="margin-top: 0; background: linear-gradient(135deg, rgba(12,31,28,0.9) 0%, rgba(7,19,18,0.95) 100%);">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;" class="quick-modal-grid">
+          <div>
+            <span class="section-tag"><i class="fas fa-store"></i> Offline Boutique Benefits</span>
+            <h2 class="font-serif" style="font-size: 2.2rem; margin-bottom: 16px;">Why Visit Our Physical Showroom?</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 24px; line-height: 1.7;">
+              A wristwatch is an intimate part of your persona. When you visit Metro Times in Surat, you receive our complete VIP concierge treatment:
+            </p>
+            <ul class="service-features-list">
+              <li><i class="fas fa-check-circle"></i> <strong>Free Ergonomic Bracelet Sizing:</strong> Custom link removal while you wait.</li>
+              <li><i class="fas fa-check-circle"></i> <strong>Real-time Weight & Wrist Drape Test:</strong> Feel the balance of solid steel and leather.</li>
+              <li><i class="fas fa-check-circle"></i> <strong>1-Year In-House Warranty:</strong> Stamped physical guarantee card with full service coverage.</li>
+              <li><i class="fas fa-check-circle"></i> <strong>Walk-in Horology Bench:</strong> Instant battery renewal and ultrasonic strap cleaning.</li>
+            </ul>
+            <div style="margin-top: 30px; display: flex; gap: 14px; flex-wrap: wrap;">
+              <a href="contact.html" class="btn-primary"><i class="fas fa-map-marked-alt"></i> Get Directions to Surat Store</a>
+              <a href="services.html" class="btn-secondary"><i class="fas fa-wrench"></i> View Repair Menu</a>
+            </div>
+          </div>
+          <div>
+            <img src="https://images.unsplash.com/photo-1547996160-71dfa630ae41?auto=format&fit=crop&w=800&q=80" alt="Horology Lounge" style="border-radius: var(--radius-xl); border: 1px solid var(--border-platinum); box-shadow: var(--shadow-lg);" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DUAL CART & VELVET TRAY DRAWER -->
+  <div class="tray-drawer-overlay" id="trayDrawerOverlay" onclick="TrayEngine.closeDrawer()"></div>
+  <aside class="tray-drawer" id="trayDrawer">
+    <!-- Mode Switcher Tabs -->
+    <div class="tray-mode-tabs">
+      <div class="tray-mode-tab porter-tab active" data-mode="delivery" onclick="TrayEngine.setMode('delivery')">
+        <i class="fas fa-truck-fast"></i> Home Delivery (Porter)
+      </div>
+      <div class="tray-mode-tab" data-mode="tryon" onclick="TrayEngine.setMode('tryon')">
+        <i class="fas fa-gem"></i> In-Store Try-On Tray
+      </div>
+    </div>
+
+    <div class="tray-drawer-header">
+      <div class="tray-drawer-title" id="trayDrawerTitleText">
+        <i class="fas fa-shopping-bag text-platinum"></i>
+        <span>My Selected Timepieces</span>
+      </div>
+      <button class="btn-close-drawer" onclick="TrayEngine.closeDrawer()">&times;</button>
+    </div>
+
+    <div class="tray-items-list" id="trayItemsList">
+      <!-- Rendered via tray.js -->
+    </div>
+
+    <div class="tray-drawer-footer" id="trayDrawerFooter">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <span style="color: var(--text-secondary); font-size: 0.9rem;">Cart Total:</span>
+        <span class="watch-price" id="trayEstTotal">₹ 0</span>
+      </div>
+      <div id="trayActionContainer"></div>
+    </div>
+  </aside>
+
+  <!-- VIP Pass Modal (In-Store Mode) -->
+  <div class="vip-modal-overlay" id="vipPassModal">
+    <div class="vip-pass-card">
+      <button class="btn-close-drawer" style="position: absolute; top: 20px; right: 20px;" onclick="TrayEngine.closeVipModal()">&times;</button>
+      
+      <div class="vip-pass-header" style="text-align: center; margin-bottom: 20px;">
+        <img src="images/logo.jpg" alt="Metro Times Logo" class="auth-modal-logo" />
+        <span class="pass-id" id="vipPassCode">VIP-MT-000000</span>
+        <h2 class="font-serif" style="font-size: 1.5rem; margin-top: 4px;">In-Store Velvet Tray Pass</h2>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">Metro Times Boutique &bull; Surat, Gujarat</p>
+      </div>
+
+      <div class="vip-pass-items" id="vipPassItemsList"></div>
+
+      <div class="vip-qr-container">
+        <div class="qr-canvas-box">
+          <canvas id="vipQrCanvas"></canvas>
+        </div>
+        <p style="font-size: 0.75rem; color: var(--text-muted);">Show this QR code upon arrival at our Surat counter</p>
+      </div>
+
+      <div class="vip-form-group">
+        <label for="vipCustName">Your Name (for Reservation Slip):</label>
+        <input type="text" id="vipCustName" placeholder="e.g. Rahul Sharma" />
+      </div>
+
+      <div class="vip-form-group">
+        <label for="vipVisitDate">Preferred Date of Store Visit:</label>
+        <input type="date" id="vipVisitDate" />
+      </div>
+
+      <button class="btn-whatsapp" style="width: 100%; justify-content: center;" onclick="TrayEngine.sendWhatsAppSlip()">
+        <i class="fab fa-whatsapp"></i> Confirm & Send Reservation to Store
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="brand-logo" style="margin-bottom: 16px;">
+          <img src="images/logo.jpg" alt="Metro Times Logo" class="brand-logo-img" />
+          <div class="logo-text">
+            <span class="logo-title">METRO TIMES</span>
+            <span class="logo-tagline">SINCE 1995 &bull; SURAT</span>
+          </div>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; line-height: 1.7; margin-bottom: 20px; max-width: 320px;">
+          Official retailers for Crony Watches & Discovery Watch Co. Delivering across Surat via Porter Express & welcoming offline guests at our Surat showroom since 1995.
+        </p>
+        <div style="display: flex; gap: 14px;">
+          <a href="https://www.facebook.com/discoverywatchcompany/" target="_blank" class="btn-quick-spec" title="Discovery Watch Co Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://cronywatches.com/" target="_blank" class="btn-quick-spec" title="Crony Watches"><i class="fas fa-globe"></i></a>
+          <a href="https://maps.app.goo.gl/R1JGJWJaqTsx593r5" target="_blank" class="btn-quick-spec" title="Google Maps"><i class="fas fa-map-marker-alt"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shopping & Delivery</h4>
+        <ul>
+          <li><a href="collections.html">The Watch Vault</a></li>
+          <li><a href="javascript:void(0)" onclick="TrayEngine.openDrawer('delivery')">Order Online (Porter)</a></li>
+          <li><a href="collections.html#sizerTool">Wrist Sizing Comparator</a></li>
+          <li><a href="javascript:void(0)" onclick="TrayEngine.openDrawer('tryon')">Velvet Tray In-Store Pass</a></li>
+          <li><a href="javascript:void(0)" onclick="AuthEngine.openAuthModal('dashboard')">My Account & Orders</a></li>
+          <li><a href="contact.html">Surat Showroom Location</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services & Repair</h4>
+        <ul>
+          <li><a href="services.html">Battery Replacement</a></li>
+          <li><a href="services.html">Sapphire Crystal Fit</a></li>
+          <li><a href="services.html">Automatic Overhaul</a></li>
+          <li><a href="services.html">Laser Polishing</a></li>
+          <li><a href="services.html#jobTracker">Track Repair Status</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Boutique & Delivery Hub</h4>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+          <i class="fas fa-phone-alt text-gold"></i> <a href="tel:+916354310153" style="color:#f8fafc; font-weight:700;">+91 63543 10153</a>
+        </p>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 8px;">
+          <i class="fas fa-map-pin text-gold"></i> Metro Times, Surat, Gujarat, India
+        </p>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px;">
+          <i class="fas fa-clock text-gold"></i> Mon - Sun: 10:00 AM - 9:30 PM
+        </p>
+        <a href="https://maps.app.goo.gl/R1JGJWJaqTsx593r5" target="_blank" class="btn-secondary" style="font-size: 0.82rem; padding: 8px 14px;">
+          <i class="fas fa-directions"></i> Open in Google Maps
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 1995–2026 Metro Times Watch Boutique. Delivery by Porter Express &bull; Call: +91 63543 10153</p>
+      <p><a href="admin.html" style="color: var(--text-muted);"><i class="fas fa-lock"></i> Store Admin Portal</a></p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tray.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('homeFeaturedGrid');
+      if (!grid) return;
+      const watches = window.MetroStorage.getWatches().filter(w => w.featured).slice(0, 4);
+
+      grid.innerHTML = watches.map(w => `
+        <div class="watch-card">
+          <div class="watch-card-media">
+            <img src="${w.image}" alt="${w.name}" class="watch-card-img" />
+            <span class="watch-tag">${w.tag}</span>
+            <span class="watch-brand-tag">${w.brand}</span>
+          </div>
+          <div class="watch-card-body">
+            <h3 class="watch-name">${w.name}</h3>
+            <div class="watch-specs-row">
+              <span class="spec-badge"><i class="fas fa-ruler-combined"></i> ${w.dialSize}</span>
+              <span class="spec-badge"><i class="fas fa-cog"></i> ${w.category}</span>
+              <span class="spec-badge"><i class="fas fa-tint"></i> ${w.waterResistance}</span>
+            </div>
+            <div class="watch-card-price-row">
+              <div>
+                <div class="watch-price">${w.price}</div>
+                <span class="watch-price-note">Porter Delivery / In-Store</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="btn-buy-online" onclick="TrayEngine.addItem('${w.id}', 1, 'delivery')">
+                <i class="fas fa-truck-fast"></i> Order Online
+              </button>
+              <button class="btn-add-tray" onclick="TrayEngine.addItem('${w.id}', 1, 'tryon')">
+                <i class="fas fa-gem"></i> In-Store
+              </button>
+              <button class="btn-quick-spec" title="Full Horology Specs" onclick="openQuickView('${w.id}')">
+                <i class="fas fa-info"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      TrayEngine.updateUI();
+    });
+  </script>
+</body>
+</html>
