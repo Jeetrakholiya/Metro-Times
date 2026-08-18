@@ -181,12 +181,16 @@ img {
 .announcement-bar {
   background: rgba(7, 19, 18, 0.95);
   border-bottom: 1px solid var(--border-subtle);
-  padding: 8px 16px;
+  padding: 8px 0;
   font-size: 0.85rem;
+  backdrop-filter: blur(10px);
+}
+
+.announcement-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  backdrop-filter: blur(10px);
+  width: 100%;
 }
 
 .live-status {
@@ -296,15 +300,19 @@ img {
   font-family: var(--font-serif);
   font-size: 1.35rem;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 1px;
   color: var(--text-primary);
+  white-space: nowrap;
+  line-height: 1.1;
 }
 
 .logo-tagline {
-  font-size: 0.72rem;
-  letter-spacing: 2.5px;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
   color: var(--gold-primary);
   text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1.1;
 }
 
 .nav-links {
