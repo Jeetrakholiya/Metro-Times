@@ -25,10 +25,12 @@ const MetroAPI = {
   async request(endpoint, options = {}) {
     const url = `${API_BASE}${endpoint}`;
     const token = this.getToken();
+    const isAdmin = sessionStorage.getItem('metro_admin_authed') === 'true' || localStorage.getItem('metro_admin_authed') === 'true';
 
     const headers = {
       'Content-Type': 'application/json',
       ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
+      ...(isAdmin ? { 'x-admin-pin': '1234' } : {}),
       ...(options.headers || {})
     };
 

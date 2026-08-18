@@ -151,11 +151,11 @@ const INITIAL_WATCHES = [
     waterResistance: "30M (3 ATM)",
     tag: "Women's Luxury",
     description: "Natural mother-of-pearl dial adorned with 12 brilliant-cut zirconia hour indices and flute bezel.",
-    image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
+    image: "images/crony_gold_skeleton.jpg",
     images: [
-      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80"
+      "images/crony_gold_skeleton.jpg",
+      "images/crony_hero.webp",
+      "images/crony_black_openheart.jpg"
     ],
     inStock: true,
     featured: false
@@ -333,6 +333,11 @@ const MetroStorage = {
           }
           if (w.id === 'CW-102' && (w.image.includes('unsplash') || !w.image)) {
             w.image = 'images/crony_gold_skeleton.jpg';
+            updated = true;
+          }
+          if (w.id === 'CW-103' && (w.image.includes('unsplash') || !w.image)) {
+            w.image = 'images/crony_gold_skeleton.jpg';
+            w.images = ['images/crony_gold_skeleton.jpg', 'images/crony_hero.webp', 'images/crony_black_openheart.jpg'];
             updated = true;
           }
           if (!w.images || !Array.isArray(w.images) || w.images.length === 0) {

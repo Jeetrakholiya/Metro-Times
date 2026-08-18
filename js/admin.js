@@ -226,6 +226,13 @@ const AdminApp = {
     `).join('');
   },
 
+  clearAllPhotos() {
+    this.uploadedImages = [];
+    this.currentUploadedImage = null;
+    this.renderAdminPhotoThumbnails();
+    window.showToast('All photos cleared. Upload your new photos now.', 'gold');
+  },
+
   async saveWatchFromForm() {
     const name = document.getElementById('watchNameInput')?.value.trim();
     const brand = document.getElementById('watchBrandSelect')?.value;
@@ -267,7 +274,7 @@ const AdminApp = {
       waterResistance: '50M (5 ATM)',
       tag: 'New Collection',
       description: description || 'High-precision craftsmanship designed for timeless elegance.',
-      image: imagesList[0],
+      image: imagesList[0] || 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80',
       images: imagesList,
       inStock: true,
       featured: true
@@ -291,7 +298,7 @@ const AdminApp = {
           ...watches[idx],
           ...watchPayload,
           image: imagesList[0] || watches[idx].image,
-          images: imagesList.length > 0 ? imagesList : (watches[idx].images || [watches[idx].image])
+          images: imagesList
         };
       }
       window.showToast('Timepiece details & photos updated in MongoDB!', 'green');

@@ -88,7 +88,12 @@ router.post('/', verifyToken, requireAdmin, async (req, res) => {
 // PUT /api/watches/:id (Admin: Update Timepiece)
 router.put('/:id', verifyToken, requireAdmin, async (req, res) => {
   try {
-    const watch = await Watch.findOne({ id: req.params.id });
+    const watch = await Watch.findOne({
+      $or: [
+        { id: req.params.id },
+        { id: new RegExp('^' + req.params.id + '$', 'i') }
+      ]
+    });
     if (!watch) return res.status(404).json({ success: false, message: 'Watch not found.' });
 
     Object.assign(watch, req.body);
